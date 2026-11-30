@@ -78,29 +78,9 @@ const { title = 'DREAMSTATE', description = 'DREAMSTATE independent clothing. Ex
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
 })();
-</script></head><body class="storefront"><div id="ds-intro" style="display:none" class="ds-intro" aria-label="DREAMSTATE introduction"><div class="ds-intro-logo-wrap"><img class="ds-intro-logo" src="/DREAMSTATE%20(7).png" alt="DREAMSTATE" /></div><button id="ds-intro-enter" class="ds-intro-enter" type="button">ENTER SITE ↗</button></div>
-<div id="ds-page-transition" aria-hidden="true"><img src="/DREAMSTATE%20(7).png" alt="" /></div>
-<button id="ds-sound-toggle" type="button" aria-label="Toggle background music" aria-pressed="false">◗ SOUND OFF</button><script src="/ds-music.js?v=3" defer></script>
-<div class="promo-ribbon">SIGN UP TO GET 15% OFF YOUR FIRST ORDER <span>— OFFER AVAILABLE WHEN CHECKOUT LAUNCHES</span></div>
-<header class="store-header"><div class="store-header-left"><form class="store-search" action="/shop" method="get" role="search"><input type="search" name="q" id="store-search-input" placeholder="SEARCH" aria-label="Search products"/><button type="submit" aria-label="Search">⌕</button></form><button class="store-menu" id="menu-toggle" aria-label="Toggle navigation">☰</button><nav id="nav-links"><a href="/shop">SHOP</a><a href="/world">ABOUT</a></nav></div><a class="store-logo" href="/" aria-label="DREAMSTATE home"><img src="/DREAMSTATE%20(6).png" alt="DREAMSTATE" /></a><div class="store-actions"><button id="cart-trigger" aria-label="Open shopping bag">BAG <span id="cart-count">(0)</span></button><label class="sr-only" for="store-language">Language</label><select id="store-language" aria-label="Language"><option value="en">EN</option></select><label class="sr-only" for="store-currency">Currency</label><select id="store-currency" aria-label="Currency"><option value="AED">AED</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option></select></div></header>
-<script is:inline>
-(function(){var el=document.getElementById('ds-intro');if(!el)return;if(location.pathname!=='/'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}el.style.display='grid';document.body.style.overflow='hidden';var done=false;function close(){if(done)return;done=true;el.classList.add('is-exiting');document.body.style.overflow='';setTimeout(function(){el.remove()},850)}el.querySelector('#ds-intro-enter').addEventListener('click',close);setTimeout(close,4200)})();
-</script><script is:inline>
-(function(){
- var overlay=document.getElementById('ds-page-transition');if(!overlay)return;
- var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- /* The transition runs only before navigation; never replay it on arrival. */
- document.addEventListener('click',function(e){
-  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  var link=e.target.closest('a[href]');if(!link||link.target&&link.target!=='_self'||link.hasAttribute('download'))return;
-  var url;try{url=new URL(link.href,location.href)}catch(err){return}
-  if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search)return;
-  e.preventDefault();overlay.classList.add('is-visible');
-  
-  setTimeout(function(){location.assign(url.href)},reduce?120:420);
- });
- window.addEventListener('pageshow',function(e){if(e.persisted)overlay.classList.remove('is-visible')});
-})();
-</script><main><slot/></main>
+</script><link rel="stylesheet" href="/prelaunch.css"/></head><body class="storefront"><button id="ds-sound-toggle" type="button" aria-label="Toggle background music" aria-pressed="false">◗ SOUND OFF</button><script src="/ds-music.js?v=3" defer></script>
+<div class="promo-ribbon">DS-001 — COMING SOON</div>
+<header class="store-header"><div class="store-header-left"><form class="store-search" action="/shop" method="get" role="search"><input type="search" name="q" id="store-search-input" placeholder="SEARCH" aria-label="Search products"/><button type="submit" aria-label="Search">⌕</button></form><button class="store-menu" id="menu-toggle" aria-label="Toggle navigation">☰</button><nav id="nav-links"><a href="/shop">SHOP</a><a href="/editorial">EDITORIAL</a><a href="/world">ABOUT</a></nav></div><a class="store-logo" href="/" aria-label="DREAMSTATE home"><img src="/DREAMSTATE%20(6).png" alt="DREAMSTATE" /></a><div class="store-actions"><button id="cart-trigger" aria-label="Open shopping bag">BAG <span id="cart-count">(0)</span></button><label class="sr-only" for="store-language">Language</label><select id="store-language" aria-label="Language"><option value="en">EN</option></select><label class="sr-only" for="store-currency">Currency</label><select id="store-currency" aria-label="Currency"><option value="AED">AED</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option></select></div></header>
+<main><slot/></main>
 <footer class="store-footer"><div class="store-footer-grid"><div><h2>DREAMSTATE</h2><p>INDEPENDENT CLOTHING / DROP 001</p><a href="/world">OUR STORY</a></div><div><h3>HELP</h3><a href="/faq">FAQ</a><a href="/terms">TERMS OF SERVICE</a><a href="/contact">CONTACT US</a></div><div><h3>CONTACT</h3><p>Contact details will be published before launch.</p><a href="/contact">CONTACT US ↗</a></div><div><h3>EMAIL UPDATES</h3><p>Be first to know about the launch.</p><form id="signup-form"><input id="signup-email" type="email" required placeholder="Email address" aria-label="Email address"/><button type="submit">JOIN ↗</button></form><div id="signup-message" role="status"></div><small>Signup not yet connected.</small></div></div><div class="store-footer-bottom"><span>© {new Date().getFullYear()} DREAMSTATE</span><span>DROP 001</span></div></footer>
 <dialog id="bag-dialog"><div class="bag-head"><strong>YOUR BAG</strong><button id="bag-close" aria-label="Close bag">✕</button></div><div id="bag-items"></div><div class="bag-bottom"><p>Preview bag only. Orders and checkout are not available yet.</p><a href="/shop" class="btn primary" id="bag-signup">CONTINUE BROWSING ↗</a></div></dialog><script is:inline src="/site.js?v=20261114-introfix005"></script><script is:inline src="/dream-experience.js?v=1" defer></script></body></html>
