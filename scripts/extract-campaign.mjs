@@ -1,0 +1,5 @@
+import fs from 'node:fs';
+import {inflateRawSync} from 'node:zlib';
+const b=fs.readFileSync('Shoot.zip');
+let e=b.length-22;while(e>=Math.max(0,b.length-65557)&&b.readUInt32LE(e)!==0x06054b50)e--;if(e<0||b.readUInt32LE(e)!==0x06054b50)throw Error('Invalid ZIP');
+let p=b.readUInt32LE(e+16);let found=false;for(let i=0;i<b.readUInt16LE(e+10);i++){if(b.readUInt32LE(p)!==0x02014b50)throw Error('Invalid ZIP directory');const n=b.readUInt16LE(p+28),x=b.readUInt16LE(p+30),c=b.readUInt16LE(p+32),name=b.toString('utf8',p+46,p+46+n);if(/(^|\/)IMG_0027\.MOV$/i.test(name)&&!name.startsWith('__MACOSX/')){const l=b.readUInt32LE(p+42),s=l+30+b.readUInt16LE(l+26)+b.readUInt16LE(l+28),raw=b.subarray(s,s+b.readUInt32LE(p+20)),method=b.readUInt16LE(p+10);if(method!==0&&method!==8)throw Error('Unsupported compression');fs.mkdirSync('public',{recursive:true});fs.writeFileSync('public/campaign-film.mov',method===8?inflateRawSync(raw):raw);found=true;break;}p+=46+n+x+c;}if(!found)throw Error('Campaign video not found');
