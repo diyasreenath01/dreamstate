@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import FitGuide from '../../components/FitGuide.astro';
 ---
 <Base title="DS-001 Relaxed Bootcut Jeans — DREAMSTATE">
 <section class="store-product-page">
@@ -8,7 +9,7 @@ import Base from '../../layouts/Base.astro';
     <h1>DS—001 RELAXED BOOTCUT JEANS</h1>
     <div class="store-price">PRICE TO BE ANNOUNCED</div>
     <p class="store-discount-line">15% off first order for eligible registered customers when checkout launches.</p>
-    <div class="store-product-field"><div class="store-field-heading"><strong>SIZE</strong><button type="button" data-info="size">SIZE GUIDE ↗</button></div><div class="size-list"><button data-size="XS">XS</button><button data-size="S">S</button><button data-size="M" class="active">M</button><button data-size="L">L</button><button data-size="XL">XL</button></div></div>
+    <div class="store-product-field"><div class="store-field-heading"><strong>SIZE</strong><button type="button" data-fit-open aria-haspopup="dialog" aria-controls="ds-fit-guide">SIZE GUIDE ↗</button></div><div class="size-list"><button data-size="XS">XS</button><button data-size="S">S</button><button data-size="M" class="active">M</button><button data-size="L">L</button><button data-size="XL">XL</button></div></div>
     <div class="store-product-field"><label for="quantity">QUANTITY</label><input id="quantity" type="number" min="1" max="10" value="1"/></div>
     <button id="add-bag" class="store-add-button">ADD TO PREVIEW BAG ↗</button>
     <p class="store-preview-warning">This is a preview only. No purchase or reservation is created.</p>
@@ -29,6 +30,7 @@ import Base from '../../layouts/Base.astro';
     <p>Concept illustrations only. Actual front and back photos are pending. The interactive views are artistic studies, not verified product photography.</p>
   </div>
 </section>
+<FitGuide />
 <dialog id="product-info-dialog" class="store-info-dialog"><div class="bag-head"><strong id="product-info-title">PRODUCT INFORMATION</strong><button id="product-info-close" aria-label="Close information">✕</button></div><div id="product-info-content"></div></dialog>
 <script>
   const slider = document.getElementById('ds-reveal-slider');
