@@ -1,55 +1,167 @@
 ---
 import Base from '../../layouts/Base.astro';
 import FitGuide from '../../components/FitGuide.astro';
+import flatArtwork from '../../components/ds001FlatArtwork';
 ---
 <Base title="DS-001 Relaxed Bootcut Jeans — DREAMSTATE">
-<section class="store-product-page">
-  <div class="store-product-controls">
-    <span class="eyebrow">DREAMSTATE / DROP 001</span>
-    <h1>DS—001 RELAXED BOOTCUT JEANS</h1>
-    <div class="store-price">PRICE TO BE ANNOUNCED</div>
-    <p class="store-discount-line">15% off first order for eligible registered customers when checkout launches.</p>
-    <div class="store-product-field"><div class="store-field-heading"><strong>SIZE</strong><button type="button" data-fit-open aria-haspopup="dialog" aria-controls="ds-fit-guide">SIZE GUIDE ↗</button></div><div class="size-list"><button data-size="XS">XS</button><button data-size="S">S</button><button data-size="M" class="active">M</button><button data-size="L">L</button><button data-size="XL">XL</button></div></div>
-    <div class="store-product-field"><label for="quantity">QUANTITY</label><input id="quantity" type="number" min="1" max="10" value="1"/></div>
-    <button id="add-bag" class="store-add-button">ADD TO PREVIEW BAG ↗</button>
-    <p class="store-preview-warning">This is a preview only. No purchase or reservation is created.</p>
-    <div class="store-accordion"><button type="button" data-info="description">DESCRIPTION <span>+</span></button><button type="button" data-info="delivery">DELIVERY <span>+</span></button><button type="button" data-info="payment">PAYMENT <span>+</span></button><button type="button" data-info="help">HELP <span>+</span></button></div>
-  </div>
-  <div class="store-product-gallery">
-    <div class="ds-reveal" id="ds-reveal" aria-label="Interactive DS-001 concept reveal">
-      <span class="ds-reveal-kicker">DS—001 / DESIGN STUDY</span>
-      <div class="ds-reveal-stage">
-        <div class="ds-reveal-image" id="ds-reveal-image"><img src="/jeans.svg" alt="DS-001 concept illustration, not a finished product photograph" /></div>
-        <span class="ds-reveal-index" id="ds-reveal-index">01 / 03</span>
+  <section class="ds-product-page" aria-labelledby="ds-product-title">
+    <div class="ds-product-info">
+      <a class="ds-product-back" href="/shop">← Back to shop</a>
+      <p class="ds-product-collection">DREAMSTATE / DROP 001</p>
+      <h1 id="ds-product-title">DS—001 Relaxed Bootcut Jeans</h1>
+      <p class="ds-product-color">Dark indigo / Unisex</p>
+      <p class="ds-product-price">Price to be announced</p>
+      <p class="ds-product-offer">15% off first order for eligible registered customers when checkout launches.</p>
+
+      <div class="ds-product-options">
+        <div class="ds-product-size-heading">
+          <span id="ds-product-size-label">Size</span>
+          <button type="button" class="ds-product-guide" data-fit-open aria-haspopup="dialog" aria-controls="ds-fit-guide">Size guide ↗</button>
+        </div>
+        <div class="ds-product-sizes" role="group" aria-labelledby="ds-product-size-label">
+          <button type="button" data-size="XS" aria-pressed="false">XS</button>
+          <button type="button" data-size="S" aria-pressed="false">S</button>
+          <button type="button" data-size="M" class="active" aria-pressed="true">M</button>
+          <button type="button" data-size="L" aria-pressed="false">L</button>
+          <button type="button" data-size="XL" aria-pressed="false">XL</button>
+        </div>
+        <div class="ds-product-purchase">
+          <div class="ds-product-quantity">
+            <label for="quantity">Quantity</label>
+            <input id="quantity" type="number" min="1" max="10" value="1" inputmode="numeric"/>
+          </div>
+          <button type="button" id="add-bag" class="ds-product-add">Add to preview bag <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="ds-product-preview">Preview only. No purchase or reservation is created.</p>
       </div>
-      <div class="ds-reveal-copy" aria-live="polite"><strong id="ds-reveal-heading">THE SILHOUETTE</strong><p id="ds-reveal-description">A closer look at the relaxed bootcut concept.</p></div>
-      <label class="ds-reveal-slider-label" for="ds-reveal-slider">EXPLORE THE DESIGN <span>DRAG TO REVEAL ↔</span></label>
-      <input id="ds-reveal-slider" type="range" min="0" max="2" step="1" value="0" aria-label="Explore silhouette, construction, and details of DS-001" />
-      <div class="ds-reveal-marks" aria-hidden="true"><span>SILHOUETTE</span><span>CONSTRUCTION</span><span>DETAILS</span></div>
+
+      <div class="ds-product-details">
+        <button type="button" data-info="description">Description <span aria-hidden="true">+</span></button>
+        <button type="button" data-info="delivery">Delivery <span aria-hidden="true">+</span></button>
+        <button type="button" data-info="payment">Payment <span aria-hidden="true">+</span></button>
+        <button type="button" data-info="help">Help <span aria-hidden="true">+</span></button>
+      </div>
     </div>
-    <p>Concept illustrations only. Actual front and back photos are pending. The interactive views are artistic studies, not verified product photography.</p>
-  </div>
-</section>
-<FitGuide />
-<dialog id="product-info-dialog" class="store-info-dialog"><div class="bag-head"><strong id="product-info-title">PRODUCT INFORMATION</strong><button id="product-info-close" aria-label="Close information">✕</button></div><div id="product-info-content"></div></dialog>
-<script>
-  const slider = document.getElementById('ds-reveal-slider');
-  const visual = document.getElementById('ds-reveal-image');
-  const heading = document.getElementById('ds-reveal-heading');
-  const description = document.getElementById('ds-reveal-description');
-  const counter = document.getElementById('ds-reveal-index');
-  const stages = [
-    ['THE SILHOUETTE','A closer look at the relaxed bootcut concept.'],
-    ['THE CONSTRUCTION','Explore the proportions and the movement of the lower leg.'],
-    ['THE DETAILS','A closer study of the design. Final pocket and waistband photography is pending.']
-  ];
-  function updateReveal() {
-    const i = Number(slider.value);
-    heading.textContent = stages[i][0]; description.textContent = stages[i][1];
-    counter.textContent = String(i+1).padStart(2,'0')+' / 03';
-    visual.dataset.phase = String(i);
-  }
-  slider?.addEventListener('input',updateReveal);
-  updateReveal();
-</script>
+
+    <figure class="ds-product-gallery" aria-label="DS-001 garment design views">
+      <div class="ds-product-gallery-header">
+        <span class="ds-product-view-label" id="ds-product-view-label">Front view</span>
+        <span class="ds-product-image-type">Design preview</span>
+      </div>
+      <div class="ds-product-visual">
+        <svg id="ds-product-art" viewBox="0 0 640 1024" role="img" aria-labelledby="ds-product-art-title" xmlns="http://www.w3.org/2000/svg">
+          <title id="ds-product-art-title">DS-001 dark indigo denim front design illustration</title>
+          <defs>
+            <image id="ds-product-artwork" href={flatArtwork} width="1536" height="1024"/>
+            <clipPath id="ds-product-art-crop"><rect width="640" height="1024"/></clipPath>
+          </defs>
+          <rect width="640" height="1024" fill="#fff"/>
+          <g clip-path="url(#ds-product-art-crop)"><use id="ds-product-artwork-view" href="#ds-product-artwork" x="-108" y="0"/></g>
+        </svg>
+      </div>
+      <div class="ds-product-gallery-footer">
+        <div class="ds-product-view-switch" role="group" aria-label="Choose garment view">
+          <button type="button" class="ds-product-view" data-product-view="front" aria-pressed="true">Front</button>
+          <button type="button" class="ds-product-view" data-product-view="back" aria-pressed="false">Back</button>
+        </div>
+        <figcaption>Concept artwork. Final product photography pending.</figcaption>
+      </div>
+    </figure>
+  </section>
+  <FitGuide />
+  <dialog id="product-info-dialog" class="store-info-dialog"><div class="bag-head"><strong id="product-info-title">PRODUCT INFORMATION</strong><button id="product-info-close" aria-label="Close information">✕</button></div><div id="product-info-content"></div></dialog>
+
+  <style is:global>
+    /* Deliberately scoped to DS-001: the old gallery flex rules no longer apply. */
+    .ds-product-page{--ds-p-ink:#101012;--ds-p-muted:#66666d;--ds-p-line:#dedee3;--ds-p-accent:#5248c4;display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);background:#fff;color:var(--ds-p-ink);width:100%;max-width:none;margin:0 auto;align-items:start;min-height:0}
+    .ds-product-page,.ds-product-page *{box-sizing:border-box}
+    .ds-product-page button,.ds-product-page input{font:inherit;letter-spacing:inherit;cursor:pointer}
+    .ds-product-page button:focus-visible,.ds-product-page a:focus-visible,.ds-product-page input:focus-visible{outline:2px solid var(--ds-p-accent);outline-offset:4px}
+    .ds-product-page .ds-product-info{padding:clamp(26px,4.5vw,72px) clamp(28px,4.1vw,66px) clamp(30px,4vw,64px);min-width:0;background:#fff;color:var(--ds-p-ink);align-self:start}
+    .ds-product-page p,.ds-product-page h1,.ds-product-page figure{margin:0}
+    .ds-product-page .ds-product-back{display:inline-flex;align-items:center;margin-bottom:28px;font-size:11px;text-decoration:none;font-weight:500;color:var(--ds-p-muted)}
+    .ds-product-page .ds-product-back:hover{color:var(--ds-p-ink);text-decoration:underline;text-underline-offset:4px}
+    .ds-product-page .ds-product-collection{font-size:10px;line-height:1.5;font-weight:600;letter-spacing:.15em;color:var(--ds-p-accent);margin-bottom:12px}
+    .ds-product-page h1{font-size:clamp(30px,3.5vw,52px)!important;font-weight:650!important;line-height:1.04!important;letter-spacing:-.055em!important;text-transform:uppercase;color:var(--ds-p-ink)!important;max-width:19ch;overflow-wrap:normal}
+    .ds-product-page .ds-product-color{font-size:12px;line-height:1.5;margin-top:13px;color:var(--ds-p-muted)}
+    .ds-product-page .ds-product-price{font-size:18px;font-weight:600;line-height:1.4;margin-top:23px;color:var(--ds-p-ink)}
+    .ds-product-page .ds-product-offer{font-size:12px;line-height:1.6;margin-top:10px;color:var(--ds-p-muted);max-width:54ch}
+    .ds-product-page .ds-product-options{border-top:1px solid var(--ds-p-line);margin-top:25px;padding-top:24px}
+    .ds-product-page .ds-product-size-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+    .ds-product-page .ds-product-guide{border:0;padding:5px 0;background:none!important;color:var(--ds-p-ink)!important;font-size:12px;font-weight:500;line-height:1.2;text-decoration:underline;text-underline-offset:4px;letter-spacing:0;text-transform:none;white-space:nowrap}
+    .ds-product-page .ds-product-guide:hover{color:var(--ds-p-accent)!important}
+    .ds-product-page .ds-product-sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:390px}
+    .ds-product-page .ds-product-sizes button{display:grid;place-items:center;min-width:0;height:47px;padding:0 6px;font-size:13px;font-weight:600;border:1px solid #b9b9c0;border-radius:0;background:#fff!important;color:#151518!important;transition:background .15s,border-color .15s,color .15s}
+    .ds-product-page .ds-product-sizes button:hover{border-color:#101012;background:#f2f1f8!important}
+    .ds-product-page .ds-product-sizes button.active,.ds-product-page .ds-product-sizes button[aria-pressed=true]{background:#101012!important;border-color:#101012;color:#fff!important}
+    .ds-product-page .ds-product-purchase{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:end;margin-top:23px}
+    .ds-product-page .ds-product-quantity{min-width:0}
+    .ds-product-page .ds-product-quantity label{display:block;text-transform:uppercase;font-size:10px;letter-spacing:.07em;font-weight:600;margin-bottom:9px;color:var(--ds-p-ink)}
+    .ds-product-page .ds-product-quantity input{width:100%;min-width:0;height:49px;padding:8px 10px;border:1px solid #b9b9c0;border-radius:0;background:#fff!important;color:#151518!important;cursor:text;font-size:14px}
+    .ds-product-page .ds-product-add{display:flex;align-items:center;justify-content:space-between;gap:12px;height:49px;padding:0 15px;color:#fff!important;background:#101012!important;border:1px solid #101012;border-radius:0;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.035em;text-align:left}
+    .ds-product-page .ds-product-add:hover{background:#29263c!important;border-color:#29263c}
+    .ds-product-page .ds-product-add span{font-size:16px;flex:none}
+    .ds-product-page .ds-product-preview{font-size:11px;line-height:1.5;color:var(--ds-p-muted);margin-top:11px}
+    .ds-product-page .ds-product-details{margin-top:28px;border-top:1px solid var(--ds-p-line)}
+    .ds-product-page .ds-product-details button{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff!important;color:#151518!important;border:0;border-bottom:1px solid var(--ds-p-line);padding:14px 0;font-size:12px;text-transform:uppercase;letter-spacing:.035em;font-weight:600;text-align:left}
+    .ds-product-page .ds-product-details button span{font-size:17px;font-weight:400;color:var(--ds-p-muted)}
+    .ds-product-page .ds-product-details button:hover{color:var(--ds-p-accent)!important}
+    .ds-product-page .ds-product-gallery{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;min-height:0;align-self:stretch;background:#fff;border-left:1px solid #ececef;padding:clamp(20px,3vw,40px) clamp(20px,3vw,44px)}
+    .ds-product-page .ds-product-gallery-header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ds-p-ink);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;border-bottom:1px solid #e8e8eb;padding:0 0 13px}
+    .ds-product-page .ds-product-image-type{font-size:10px;font-weight:500;letter-spacing:.06em;color:var(--ds-p-muted)}
+    .ds-product-page .ds-product-visual{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;padding:14px 8px 8px;background:#fff;overflow:hidden;flex:1}
+    .ds-product-page #ds-product-art{display:block;width:100%;height:clamp(340px,62vh,620px);max-width:100%;overflow:hidden;background:#fff;flex:none}
+    .ds-product-page .ds-product-gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #e8e8eb}
+    .ds-product-page .ds-product-view-switch{display:flex;gap:0;border:1px solid #cfcfd5;flex:none}
+    .ds-product-page .ds-product-view{min-width:82px;min-height:39px;padding:9px 16px;background:#fff!important;color:#151518!important;border:0;border-radius:0;font-size:12px;font-weight:600;letter-spacing:.03em}
+    .ds-product-page .ds-product-view+.ds-product-view{border-left:1px solid #cfcfd5}
+    .ds-product-page .ds-product-view[aria-pressed=true]{background:#101012!important;color:#fff!important}
+    .ds-product-page .ds-product-view:hover:not([aria-pressed=true]){background:#f3f1fa!important}
+    .ds-product-page .ds-product-gallery figcaption{font-size:10px;line-height:1.5;color:var(--ds-p-muted);max-width:34ch}
+    @media(max-width:800px){
+      .ds-product-page{display:flex;flex-direction:column}
+      .ds-product-page .ds-product-gallery{order:0;width:100%;padding:17px 18px 16px;border-left:0;border-bottom:1px solid #e1e1e5;min-height:0}
+      .ds-product-page .ds-product-info{order:1;width:100%;padding:26px 20px 40px}
+      .ds-product-page .ds-product-back{margin-bottom:20px}
+      .ds-product-page h1{font-size:clamp(29px,7vw,43px)!important;max-width:22ch}
+      .ds-product-page .ds-product-visual{padding:10px 4px}
+      .ds-product-page #ds-product-art{height:clamp(280px,52svh,460px)}
+      .ds-product-page .ds-product-gallery-footer{align-items:center;padding-top:10px}
+      .ds-product-page .ds-product-view-switch{flex:none}
+      .ds-product-page .ds-product-gallery figcaption{font-size:10px;flex:1;min-width:130px}
+      .ds-product-page .ds-product-sizes{max-width:none}
+      .ds-product-page .ds-product-purchase{grid-template-columns:80px minmax(0,1fr)}
+    }
+    @media(max-width:360px){
+      .ds-product-page .ds-product-info{padding:23px 14px 32px}
+      .ds-product-page .ds-product-gallery{padding:12px}
+      .ds-product-page .ds-product-gallery-footer{display:grid;grid-template-columns:1fr}
+      .ds-product-page .ds-product-view-switch{width:max-content}
+      .ds-product-page .ds-product-sizes{gap:5px}
+    }
+  </style>
+  <script is:inline>
+    (() => {
+      const page = document.querySelector('.ds-product-page');
+      if (!page) return;
+      const sizes = [...page.querySelectorAll('[data-size]')];
+      for (const button of sizes) button.addEventListener('click', () => {
+        for (const size of sizes) {
+          size.setAttribute('aria-pressed', String(size === button));
+          size.classList.toggle('active', size === button);
+        }
+      });
+      const views = [...page.querySelectorAll('[data-product-view]')];
+      const artwork = document.getElementById('ds-product-artwork-view');
+      const title = document.getElementById('ds-product-art-title');
+      const label = document.getElementById('ds-product-view-label');
+      for (const button of views) button.addEventListener('click', () => {
+        const back = button.dataset.productView === 'back';
+        artwork.setAttribute('x', back ? '-785' : '-108');
+        title.textContent = 'DS-001 dark indigo denim ' + (back ? 'back' : 'front') + ' design illustration';
+        label.textContent = back ? 'Back view' : 'Front view';
+        for (const choice of views) choice.setAttribute('aria-pressed', String(choice === button));
+      });
+    })();
+  </script>
 </Base>
