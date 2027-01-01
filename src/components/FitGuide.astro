@@ -4,15 +4,56 @@ import flatArtwork from './ds001FlatArtwork';
 <dialog id="ds-fit-guide" class="ds-fit" aria-labelledby="ds-fit-title">
   <div class="ds-fit-shell">
     <header class="ds-fit-head">
-      <div><p class="ds-fit-kicker">DREAMSTATE® / DS—001</p><h2 id="ds-fit-title">Size &amp; fit</h2><p class="ds-fit-sub">Relaxed bootcut denim</p></div>
+      <div><h2 id="ds-fit-title">Size &amp; fit</h2><p class="ds-fit-sub">DS—001 / Relaxed bootcut</p></div>
       <button type="button" class="ds-fit-close" data-fit-close aria-label="Close size guide">×</button>
     </header>
     <nav class="ds-fit-mode" aria-label="Size guide view">
       <button type="button" data-fit-mode="chart" aria-pressed="true">Size chart</button>
       <button type="button" data-fit-mode="finder" aria-pressed="false">Find my size <span aria-hidden="true">↗</span></button>
     </nav>
-    <section id="ds-fit-finder" class="ds-fit-finder" aria-labelledby="ds-finder-title" hidden>
-      <div class="ds-finder-grid">
+    <section id="ds-fit-finder" class="ds-fit-finder" aria-label="Find my size" hidden>
+      <div class="ds-finder-kind" role="group" aria-label="Fit finder method">
+        <button type="button" data-finder-kind="quick" aria-pressed="true">Quick fit</button>
+        <button type="button" data-finder-kind="measure" aria-pressed="false">Use measurements</button>
+      </div>
+      <div id="ds-quick-finder" class="ds-quick-grid">
+        <form id="ds-quick-form">
+          <h3 id="ds-quick-heading">Find your size</h3>
+          <fieldset class="ds-quick-fieldset">
+            <legend>How tall are you?</legend>
+            <div class="ds-quick-options ds-quick-three">
+              <label><input type="radio" name="height-band" value="short" required/><span>Short<small>Below 165 cm</small></span></label>
+              <label><input type="radio" name="height-band" value="medium"/><span>Medium<small>165–175 cm</small></span></label>
+              <label><input type="radio" name="height-band" value="tall"/><span>Tall<small>Above 175 cm</small></span></label>
+            </div>
+            <label class="ds-quick-exact">Or enter height <span>(optional)</span><div><input name="exact-height" type="number" inputmode="decimal" min="100" max="250" step="any" placeholder="170" aria-label="Exact height in centimetres"/><span>cm</span></div></label>
+          </fieldset>
+          <fieldset class="ds-quick-fieldset">
+            <legend>Which best describes your build?</legend>
+            <div class="ds-quick-options ds-quick-two">
+              <label><input type="radio" name="build" value="slim" required/><span>Slim<small>Narrower frame</small></span></label>
+              <label><input type="radio" name="build" value="regular"/><span>Regular<small>Balanced proportions</small></span></label>
+              <label><input type="radio" name="build" value="curvy"/><span>Curvier<small>Fuller hips or thighs</small></span></label>
+              <label><input type="radio" name="build" value="broad"/><span>Broad<small>Broader waist or frame</small></span></label>
+            </div>
+          </fieldset>
+          <label class="ds-quick-usual">Your usual jeans size <span>(optional)</span><select name="usual"><option value="">Not sure</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option value="other">Other / numeric sizing</option></select></label>
+          <button class="ds-finder-submit" type="submit">Find my size <span aria-hidden="true">↗</span></button>
+        </form>
+        <aside class="ds-quick-result" aria-live="polite" aria-atomic="true">
+          <h3 id="ds-quick-result-title" tabindex="-1">Your starting size</h3>
+          <p id="ds-quick-description">Choose your height and build for a quick starting point.</p>
+          <div id="ds-quick-details" hidden>
+            <strong id="ds-quick-size"></strong>
+            <p id="ds-quick-fit"></p>
+            <h4>Length</h4><p id="ds-quick-length"></p>
+            <button type="button" id="ds-quick-chart" class="ds-finder-compare">Compare sizes ↗</button>
+            <button type="button" data-finder-kind="measure" class="ds-quick-measure">Check with measurements</button>
+          </div>
+          <p class="ds-finder-caveat">Quick estimate only. Height and build cannot reliably determine clothing size. Fit is subject to final sample approval. No measurements are saved.</p>
+        </aside>
+      </div>
+      <div id="ds-precise-finder" class="ds-finder-grid" hidden>
         <form id="ds-finder-form">
           <div class="ds-finder-intro">
             <div><h3 id="ds-finder-title">Find your fit</h3><p>Use a soft tape measure around your body, not a size label.</p></div>
@@ -182,6 +223,74 @@ import flatArtwork from './ds001FlatArtwork';
   @media(max-width:740px){#ds-fit-guide{width:100%;max-height:100dvh;height:100dvh;border:0;margin:0;inset:0}.ds-fit-shell{padding:18px 16px 24px}.ds-fit-head{padding-bottom:14px;margin-bottom:15px}.ds-fit-layout{grid-template-columns:1fr;gap:22px}.ds-fit-visual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);grid-template-rows:auto 1fr auto;align-items:center}.ds-fit-visual-top{grid-column:1/-1}.ds-fit-visual-bottom{grid-column:1/-1}.ds-fit-how{border:0;background:transparent;padding:12px 12px 12px 6px;min-height:0;grid-column:2;grid-row:2}.ds-fit-how-top{flex-wrap:wrap;gap:2px}#ds-fit-diagram{height:225px}#ds-fit-guide .ds-fit-table th:first-child{width:32%}#ds-fit-guide .ds-fit-table button{min-height:44px}.ds-fit-table-head{margin-bottom:10px}#ds-fit-guide .ds-fit-note{font-size:11px}}
   @media(min-width:361px) and (max-width:740px) and (min-height:620px){.ds-fit-visual{position:sticky;top:0;z-index:2;box-shadow:0 5px 10px #1517200a}}
   @media(max-width:360px){.ds-fit-shell{padding:14px 9px}.ds-fit-visual{grid-template-columns:1fr}.ds-fit-visual-top,.ds-fit-visual-bottom,.ds-fit-how{grid-column:1;grid-row:auto}.ds-fit-how{padding:10px 14px;border-top:1px solid var(--fit-line)}#ds-fit-diagram{height:205px}#ds-fit-guide .ds-fit-table{font-size:10px}}
+  /* Collection palette, with the technical illustration kept high-contrast. */
+  #ds-fit-guide{--fit-ink:#eeecf1;--fit-paper:#17171c;--fit-accent:#c4b8ff;--fit-line:#3e3d46;border-color:#484651;color:var(--fit-ink);background:var(--fit-paper)}
+  #ds-fit-guide::backdrop{background:#08080bcf;backdrop-filter:blur(2px)}
+  #ds-fit-guide .ds-fit-shell{padding:23px 26px 26px}
+  #ds-fit-guide #ds-fit-title{font-size:clamp(27px,3vw,37px)!important;line-height:1.05!important;letter-spacing:-.03em!important}
+  #ds-fit-guide .ds-fit-head{padding-bottom:15px;margin-bottom:10px}
+  #ds-fit-guide .ds-fit-sub{color:#b0adba}
+  #ds-fit-guide .ds-fit-close{background:none!important;border-color:#5b5965;color:#eeecf1}
+  #ds-fit-guide .ds-fit-mode{margin-bottom:18px}
+  #ds-fit-guide .ds-fit-mode button{color:#aaa8b4;font-size:13px}
+  #ds-fit-guide .ds-fit-mode button[aria-pressed=true]{color:#f6f4f8}
+  #ds-fit-guide .ds-fit-mode button span{color:var(--fit-accent)}
+  #ds-fit-guide .ds-fit-visual,#ds-fit-guide .ds-fit-how{background:#25242c;color:var(--fit-ink)}
+  #ds-fit-guide .ds-fit-visual-top,#ds-fit-guide .ds-fit-visual-bottom{color:#bdb9c9;border-color:var(--fit-line)}
+  #ds-fit-guide .ds-fit-visual-bottom button{background:transparent!important;border-color:#5b5965;color:var(--fit-ink)}
+  #ds-fit-guide .ds-fit-how p,#ds-fit-guide .ds-fit-table-head p{color:#bcbac6}
+  #ds-fit-guide .ds-fit-table th,#ds-fit-guide .ds-fit-table td{color:var(--fit-ink)}
+  #ds-fit-guide .ds-fit-table thead th{background:#292830}
+  #ds-fit-guide .ds-fit-table thead button[aria-pressed=true],#ds-fit-guide .ds-fit-units button[aria-pressed=true]{background:#e8e5ed;color:#17161c!important}
+  #ds-fit-guide .ds-fit-table td.is-size{background:#2b2936}
+  #ds-fit-guide .ds-fit-table tr.is-measure th,#ds-fit-guide .ds-fit-table tr.is-measure td{background:#353143;color:#ece7ff}
+  #ds-fit-guide .ds-fit-table tr.is-measure td.is-size{background:#4c4667;color:#fff}
+  #ds-fit-guide .ds-fit-table button:hover{background:#3e394f;color:#fff}
+  #ds-fit-guide .ds-fit-note,#ds-fit-guide .ds-finder-caveat,#ds-fit-guide .ds-finder-privacy{color:#b6b2c1}
+  #ds-fit-guide .ds-finder-intro p,#ds-fit-guide .ds-finder-field small,#ds-fit-guide .ds-finder-hint{color:#b6b2c1}
+  #ds-fit-guide .ds-finder-input span{color:#b6b2c1}
+  #ds-fit-guide .ds-finder-field input,#ds-fit-guide .ds-finder-field select{background:#24232b!important;border-color:#585663;color:#f1eff5!important}
+  #ds-fit-guide .ds-finder-field select option,#ds-fit-guide .ds-quick-usual select option{background:#25242c;color:#f1eff5}
+  #ds-fit-guide .ds-finder-field input::placeholder{color:#9c98a6}
+  #ds-fit-guide .ds-finder-field select{font-size:13px}
+  #ds-fit-guide .ds-finder-submit{background:#e8e5ed!important;color:#16151b!important;font-size:13px;letter-spacing:0}
+  #ds-fit-guide .ds-finder-submit:hover{background:var(--fit-accent)!important}
+  #ds-fit-guide .ds-finder-result{background:#24232b;border:1px solid var(--fit-line);border-top:2px solid var(--fit-accent);color:var(--fit-ink)}
+  #ds-fit-guide .ds-finder-result #ds-finder-description,#ds-fit-guide .ds-finder-advice p,#ds-fit-guide .ds-finder-size span,#ds-fit-guide .ds-finder-ease dt{color:#bebac8}
+  #ds-fit-guide .ds-finder-compare{background:transparent;border-color:#696574;color:var(--fit-ink)}
+  #ds-fit-guide .ds-finder-compare:hover{background:#393541}
+  #ds-fit-guide .ds-finder-kind{display:flex;gap:5px;margin:0 0 20px}
+  #ds-fit-guide .ds-finder-kind button{padding:10px 15px;border:1px solid #5b5965;font-size:12px;color:#cbc8d4}
+  #ds-fit-guide .ds-finder-kind button[aria-pressed=true]{background:#e8e5ed;color:#18171d;border-color:#e8e5ed}
+  .ds-quick-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:28px;align-items:start}
+  #ds-quick-form{min-width:0}
+  #ds-fit-guide #ds-quick-heading{font-size:23px!important;margin:0 0 17px;line-height:1.2}
+  #ds-fit-guide .ds-quick-fieldset{border:0;padding:0;margin:0 0 19px;min-width:0}
+  #ds-fit-guide .ds-quick-fieldset legend,#ds-fit-guide .ds-quick-usual{display:block;font-size:13px;font-weight:600;padding:0;margin:0 0 9px;color:var(--fit-ink);letter-spacing:normal;text-transform:none}
+  .ds-quick-options{display:grid;gap:7px}
+  .ds-quick-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ds-quick-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #ds-fit-guide .ds-quick-options label{position:relative;display:block;min-width:0;cursor:pointer;text-transform:none;letter-spacing:normal}
+  #ds-fit-guide .ds-quick-options input{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0}
+  #ds-fit-guide .ds-quick-options label>span{display:flex;flex-direction:column;justify-content:center;min-height:60px;padding:10px 11px;border:1px solid #565460;background:#24232b;color:#f1eff5;font-size:13px;font-weight:600;line-height:1.3}
+  #ds-fit-guide .ds-quick-options small{font-size:10px;font-weight:400;color:#b7b3c2;line-height:1.4;margin-top:4px}
+  #ds-fit-guide .ds-quick-options input:checked+span{background:#383346;border-color:#c4b8ff;box-shadow:inset 0 -2px #c4b8ff}
+  #ds-fit-guide .ds-quick-options input:focus-visible+span{outline:2px solid #c4b8ff;outline-offset:2px}
+  #ds-fit-guide .ds-quick-exact{margin-top:9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#d3cfdb;font-size:12px;letter-spacing:normal;text-transform:none}
+  #ds-fit-guide .ds-quick-exact>span,#ds-fit-guide .ds-quick-usual>span{font-size:10px;color:#aca8b8;font-weight:400}
+  #ds-fit-guide .ds-quick-exact div{display:flex;align-items:center;gap:7px;margin-left:auto}
+  #ds-fit-guide .ds-quick-exact input,#ds-fit-guide .ds-quick-usual select{min-width:0;border:1px solid #565460;border-radius:0;background:#24232b!important;color:#f1eff5!important;height:42px;padding:8px 11px;letter-spacing:normal;text-transform:none}
+  #ds-fit-guide .ds-quick-exact input{width:80px}
+  #ds-fit-guide .ds-quick-usual select{display:block;width:100%;margin-top:6px;font-size:14px}
+  #ds-fit-guide #ds-quick-form .ds-finder-submit{margin-top:12px}
+  #ds-fit-guide .ds-quick-result{padding:21px;background:#24232b;border:1px solid var(--fit-line);border-top:2px solid var(--fit-accent);color:var(--fit-ink)}
+  #ds-fit-guide #ds-quick-result-title{font-size:21px!important;line-height:1.2;margin:0 0 12px}
+  #ds-fit-guide .ds-quick-result p{font-size:13px;color:#c3bfcc;line-height:1.55}
+  #ds-fit-guide #ds-quick-size{display:block;margin:18px 0 11px;color:#e4dcff;font-size:clamp(32px,5vw,58px);line-height:1.0;letter-spacing:-.05em}
+  #ds-fit-guide .ds-quick-result h4{margin:19px 0 5px;font-size:13px;color:#eeecf1;letter-spacing:normal;text-transform:none}
+  #ds-fit-guide .ds-quick-measure{width:100%;margin-top:14px;text-align:center;text-decoration:underline;text-underline-offset:3px;color:#c4b8ff;font-size:12px;padding:6px}
+  #ds-fit-guide .ds-quick-result .ds-finder-caveat{font-size:11px;margin-top:19px;color:#aaa6b6}
+  @media(max-width:740px){#ds-fit-guide .ds-fit-shell{padding:16px 13px 23px}.ds-quick-grid{grid-template-columns:1fr;gap:20px}#ds-fit-guide .ds-quick-options label>span{padding:9px 7px;font-size:13px}#ds-fit-guide .ds-quick-options small{font-size:10px}#ds-fit-guide .ds-finder-field:has(select),#ds-fit-guide .ds-finder-wide{grid-column:1/-1}#ds-fit-guide .ds-finder-field select{height:46px;font-size:16px}#ds-fit-guide .ds-finder-kind{margin-bottom:17px}}
 </style>
 <script is:inline>
 (() => {
@@ -194,7 +303,7 @@ import flatArtwork from './ds001FlatArtwork';
     {name:'Waist', values:[77,81,85,89,93], path:'M137 29 H500', start:[137,29], end:[500,29], instruction:'Fasten the jeans and lay them flat. Measure across the top edge of the waistband and double the width.'},
     {name:'Lower waist', values:[83,87,91,95,99], path:'M127 105 H513', start:[127,105], end:[513,105], instruction:'Measure across the bottom seam of the waistband without stretching it. Double the flat width.'},
     {name:'Hip', values:[94,98,102,106,110], path:'M115 165 H524', start:[115,165], end:[524,165], instruction:'Lay the jeans flat. Measure across the seat at the hip measurement line and double the width.'},
-    {name:'Thigh', values:[57,59,61,63,65], path:'M105 280 H316', start:[105,280], end:[316,280], instruction:'Measure across one leg just below the crotch seam, perpendicular to the leg. Double the flat width.'},
+    {name:'Thigh', values:[58,60,62,64,66], path:'M105 280 H316', start:[105,280], end:[316,280], instruction:'Measure across one leg just below the crotch seam, perpendicular to the leg. Double the flat width.'},
     {name:'Knee', values:[45.5,47.5,49.5,51.5,53.5], path:'M106 575 H284', start:[106,575], end:[284,575], instruction:'Measure across one leg at the knee measurement line, perpendicular to the leg. Double the flat width.'},
     {name:'Leg opening (flat)', values:[27,28,29,30,31], path:'M76 990 H296', start:[76,990], end:[296,990], instruction:'Lay one leg flat and measure straight across the bottom hem. Do not double this width.'},
     {name:'Front rise', values:[24,25,26,27,28], path:'M320 29 L320 258', start:[320,29], end:[320,258], instruction:'Follow the centre front seam from the top of the waistband to the crotch seam intersection.'},
@@ -322,6 +431,42 @@ import flatArtwork from './ds001FlatArtwork';
     }
     if(focus)title.focus();
   }
+  const quickForm=q('ds-quick-form'),quickDetails=q('ds-quick-details');
+  let quickSuggested=-1;
+  function setFinderKind(kind) {
+    const quick=kind==='quick';
+    q('ds-quick-finder').hidden=!quick;q('ds-precise-finder').hidden=quick;
+    guide.querySelectorAll('.ds-finder-kind [data-finder-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.finderKind===kind)));
+    guide.scrollTop=0;
+  }
+  const quickBuildRanges={slim:[0,2],regular:[1,3],curvy:[1,4],broad:[2,4]};
+  function quickEstimate(build,usual,band,exact){
+    const index=sizes.indexOf(usual);
+    const height=Number(exact)||null;
+    const heightBand=height?(height<165?'short':height>175?'tall':'medium'):band;
+    const range=quickBuildRanges[build]||[0,4];
+    return {index,range,heightBand,height};
+  }
+  function updateQuick(){
+    const data=new FormData(quickForm),build=data.get('build'),usual=data.get('usual'),band=data.get('height-band');
+    if(!build||(!band&&!data.get('exact-height')))return;
+    const result=quickEstimate(build,usual,band,data.get('exact-height'));
+    const i=result.index;quickSuggested=i;
+    q('ds-quick-result-title').textContent=i>=0?'Suggested starting size':'Sizes to compare first';
+    q('ds-quick-description').textContent=i>=0?'Start with your usual letter size; sizes vary by brand.':'Without a usual size or body measurements, we can only suggest a broad range to compare.';
+    q('ds-quick-size').textContent=i>=0?sizes[i]:sizes[result.range[0]]+' – '+sizes[result.range[1]];
+    q('ds-quick-fit').textContent=build==='curvy'?'Prioritise hip and thigh room. '+(i>=0&&i<4?'Compare '+sizes[i]+' and '+sizes[i+1]+' if jeans usually feel tight through the seat.':'Use the chart or measurements to check if the upper leg will be comfortable.'):build==='broad'?'Check waist and seat room before choosing; do not force a smaller size for the leg length.':build==='slim'?'Compare the waistband fit first, then make sure the hips and thighs are comfortable.':'Look for a relaxed seat and thigh with a defined bootcut.';
+    const inseam=i>=0?'Estimated inseam for '+sizes[i]+': '+measures[9].values[i]+' cm. ':'';
+    q('ds-quick-length').textContent=inseam+(result.heightBand==='short'?'You may have more stacking. Check hem length in your usual footwear.':result.heightBand==='tall'?'Check that there is enough leg length for your preferred stacking.':'Leg length and footwear affect the break. Compare with jeans you already wear.')+' Height does not determine waist size.';
+    quickDetails.hidden=false;q('ds-quick-result-title').focus();
+  }
+  quickForm.addEventListener('submit',e=>{e.preventDefault();updateQuick();});
+  quickForm.addEventListener('input',()=>{if(!quickDetails.hidden){quickDetails.hidden=true;quickSuggested=-1;q('ds-quick-result-title').textContent='Your starting size';q('ds-quick-description').textContent='Update your selection to get a new estimate.'}});
+  // Exact height may be used instead of one of the height-band options.
+  const exactHeight=quickForm.querySelector('[name=exact-height]');
+  exactHeight.addEventListener('input',()=>{quickForm.querySelector('[name=height-band]').required=exactHeight.value==='';});
+  q('ds-quick-chart').addEventListener('click',()=>{if(quickSuggested>=0)selectedSize=quickSuggested;selectedMeasure=0;setMode('chart');update();});
+  guide.querySelectorAll('[data-finder-kind]').forEach(b=>b.addEventListener('click',()=>setFinderKind(b.dataset.finderKind)));
   finderForm.addEventListener('submit',e=>{e.preventDefault();calculateFit();});
   finderForm.addEventListener('input',()=>{if(finderHasResult)clearFinderResult();});
   finderForm.addEventListener('change',()=>{if(finderHasResult)clearFinderResult();});
