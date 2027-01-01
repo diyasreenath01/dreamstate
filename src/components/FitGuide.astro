@@ -7,7 +7,45 @@ import flatArtwork from './ds001FlatArtwork';
       <div><p class="ds-fit-kicker">DREAMSTATE® / DS—001</p><h2 id="ds-fit-title">Size &amp; fit</h2><p class="ds-fit-sub">Relaxed bootcut denim</p></div>
       <button type="button" class="ds-fit-close" data-fit-close aria-label="Close size guide">×</button>
     </header>
-    <div class="ds-fit-layout">
+    <nav class="ds-fit-mode" aria-label="Size guide view">
+      <button type="button" data-fit-mode="chart" aria-pressed="true">Size chart</button>
+      <button type="button" data-fit-mode="finder" aria-pressed="false">Find my size <span aria-hidden="true">↗</span></button>
+    </nav>
+    <section id="ds-fit-finder" class="ds-fit-finder" aria-labelledby="ds-finder-title" hidden>
+      <div class="ds-finder-grid">
+        <form id="ds-finder-form">
+          <div class="ds-finder-intro">
+            <div><h3 id="ds-finder-title">Find your fit</h3><p>Use a soft tape measure around your body, not a size label.</p></div>
+            <div class="ds-fit-units" aria-label="Fit finder units"><button type="button" data-finder-unit="cm" aria-pressed="true">CM</button><button type="button" data-finder-unit="in" aria-pressed="false">IN</button></div>
+          </div>
+          <div class="ds-finder-fields">
+            <label class="ds-finder-field">Low waist <small>Required</small><span class="ds-finder-input"><input name="waist" type="number" inputmode="decimal" min="30" max="200" step="any" required data-min="30" data-max="200" placeholder="e.g. 80"/><span data-finder-unit-label>cm</span></span><span class="ds-finder-hint">Around where the jeans will sit, not your natural waist.</span></label>
+            <label class="ds-finder-field">Hip / seat <small>Required</small><span class="ds-finder-input"><input name="hip" type="number" inputmode="decimal" min="40" max="220" step="any" required data-min="40" data-max="220" placeholder="e.g. 97"/><span data-finder-unit-label>cm</span></span><span class="ds-finder-hint">Around the fullest part of your seat.</span></label>
+            <label class="ds-finder-field">Upper thigh <small>Required</small><span class="ds-finder-input"><input name="thigh" type="number" inputmode="decimal" min="20" max="120" step="any" required data-min="20" data-max="120" placeholder="e.g. 55"/><span data-finder-unit-label>cm</span></span><span class="ds-finder-hint">Around one thigh near the crotch. Use the larger thigh.</span></label>
+            <label class="ds-finder-field">Height <small>Optional</small><span class="ds-finder-input"><input name="height" type="number" inputmode="decimal" min="100" max="250" step="any" data-min="100" data-max="250" placeholder="e.g. 170"/><span data-finder-unit-label>cm</span></span><span class="ds-finder-hint">For a rough length check only.</span></label>
+            <label class="ds-finder-field">Proportions / common fit issue<select name="shape"><option value="balanced">No particular issue / unsure</option><option value="thigh">Jeans often feel tight on my thighs</option><option value="hip">Jeans often feel tight at my hips or seat</option><option value="waist">Jeans often gape at my waist</option></select></label>
+            <label class="ds-finder-field">Fit preference<select name="preference"><option value="relaxed" selected>Relaxed (intended fit)</option><option value="closer">Closer fit</option></select></label>
+            <label class="ds-finder-field ds-finder-wide">Preferred jeans inseam <small>Optional</small><span class="ds-finder-input"><input name="inseam" type="number" inputmode="decimal" min="40" max="120" step="any" data-min="40" data-max="120" placeholder="e.g. 79"/><span data-finder-unit-label>cm</span></span><span class="ds-finder-hint">Measure the inner seam of jeans you like wearing with your usual shoes.</span></label>
+          </div>
+          <button class="ds-finder-submit" type="submit">Find my size <span aria-hidden="true">↗</span></button>
+          <p class="ds-finder-privacy">Your measurements stay on this page. They are not saved or sent.</p>
+        </form>
+        <aside id="ds-finder-result" class="ds-finder-result" aria-live="polite" aria-atomic="true">
+          <p class="ds-finder-eyebrow">DS—001 / FIT FINDER</p>
+          <h3 id="ds-finder-result-title" tabindex="-1">Your fit estimate</h3>
+          <p id="ds-finder-description">We prioritise room through the hips and thighs, then check the waist and length separately.</p>
+          <div id="ds-finder-details" hidden>
+            <div class="ds-finder-size"><strong id="ds-finder-letter">M</strong><span id="ds-finder-fit-label">Suggested size</span></div>
+            <dl id="ds-finder-ease" class="ds-finder-ease"></dl>
+            <div class="ds-finder-advice"><h4>Waist</h4><p id="ds-finder-waist"></p></div>
+            <div class="ds-finder-advice"><h4>Length</h4><p id="ds-finder-length"></p></div>
+            <button type="button" id="ds-finder-compare" class="ds-finder-compare">Compare size in chart ↗</button>
+          </div>
+          <p class="ds-finder-caveat">Development sizing only. These estimates use the current garment chart and provisional room allowances; actual fit and waist adjustment must be confirmed on finished samples.</p>
+        </aside>
+      </div>
+    </section>
+    <div class="ds-fit-layout" id="ds-fit-chart">
       <section class="ds-fit-visual" aria-label="How to measure illustration">
         <div class="ds-fit-visual-top"><span id="ds-fit-view">FRONT / TECHNICAL FLAT</span><button type="button" data-fit-replay aria-label="Replay measurement animation">↻ Replay</button></div>
         <svg id="ds-fit-diagram" viewBox="0 0 640 1024" role="img" aria-labelledby="ds-fit-svg-title" xmlns="http://www.w3.org/2000/svg">
@@ -98,6 +136,49 @@ import flatArtwork from './ds001FlatArtwork';
   #ds-fit-guide .ds-fit-table button[aria-pressed=true]:focus-visible{outline-offset:-3px}
   #ds-fit-guide .ds-fit-note{font-size:11px;color:#5b5c69;margin-top:15px;line-height:1.6}
   #ds-fit-guide .ds-fit-development{margin-top:9px;color:#6d647d}
+  #ds-fit-guide [hidden]{display:none!important}
+  #ds-fit-guide .ds-fit-head{margin-bottom:14px}
+  #ds-fit-guide .ds-fit-mode{display:flex;gap:4px;border-bottom:1px solid var(--fit-line);margin-bottom:23px}
+  #ds-fit-guide .ds-fit-mode button{font-weight:600;font-size:14px;padding:12px 17px;border-bottom:2px solid transparent;color:#696a75}
+  #ds-fit-guide .ds-fit-mode button[aria-pressed=true]{border-bottom-color:var(--fit-accent);color:var(--fit-ink)}
+  #ds-fit-guide .ds-fit-mode button span{margin-left:5px;color:var(--fit-accent)}
+  .ds-finder-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px;align-items:start}
+  #ds-finder-form{min-width:0}
+  .ds-finder-intro{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:20px}
+  #ds-fit-guide .ds-finder-intro h3{font-weight:650;font-size:23px;line-height:1.2}
+  #ds-fit-guide .ds-finder-intro p{font-size:13px;color:#646572;margin-top:6px}
+  .ds-finder-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+  #ds-fit-guide .ds-finder-field{min-width:0;display:block;font:600 13px/1.35 'DM Sans',Arial,sans-serif;letter-spacing:normal;text-transform:none;color:var(--fit-ink)}
+  #ds-fit-guide .ds-finder-field small{font:400 10px 'DM Sans',Arial,sans-serif;color:#72737d;margin-left:4px;white-space:nowrap}
+  #ds-fit-guide .ds-finder-input{position:relative;display:block;margin-top:6px}
+  #ds-fit-guide .ds-finder-input span{position:absolute;top:50%;right:12px;transform:translateY(-50%);color:#62636e;font:500 12px 'DM Sans',sans-serif;pointer-events:none}
+  #ds-fit-guide .ds-finder-field input,#ds-fit-guide .ds-finder-field select{display:block;width:100%;min-width:0;height:46px;border:1px solid #cdd0d9;border-radius:0;background:#fff;color:var(--fit-ink);font:400 14px/1.2 'DM Sans',Arial,sans-serif;letter-spacing:normal;text-transform:none;padding:10px 12px;margin:0;box-shadow:none;outline-offset:2px}
+  #ds-fit-guide .ds-finder-field input{padding-right:44px}
+  #ds-fit-guide .ds-finder-field input:focus,#ds-fit-guide .ds-finder-field select:focus{outline:2px solid var(--fit-accent)}
+  #ds-fit-guide .ds-finder-field select{margin-top:6px;white-space:normal;font-size:13px}
+  #ds-fit-guide .ds-finder-hint{display:block;color:#6a6b77;font-size:11px;font-weight:400;line-height:1.5;margin-top:5px}
+  .ds-finder-wide{grid-column:1/-1}
+  #ds-fit-guide .ds-finder-submit{background:#151720;color:white;display:flex;justify-content:space-between;align-items:center;font-weight:600;width:100%;padding:14px 17px;margin-top:22px;min-height:48px}
+  #ds-fit-guide .ds-finder-submit:hover{background:#34345c}
+  #ds-fit-guide .ds-finder-privacy{font-size:11px;color:#666774;margin-top:9px}
+  #ds-fit-guide .ds-finder-result{min-width:0;padding:24px;background:#fff;border:1px solid var(--fit-line);border-top:3px solid var(--fit-accent)}
+  #ds-fit-guide .ds-finder-eyebrow{font:600 10px/1.4 monospace;letter-spacing:.08em;color:var(--fit-accent);margin-bottom:13px}
+  #ds-fit-guide #ds-finder-result-title{font-size:24px;font-weight:650;line-height:1.2;margin-bottom:10px}
+  #ds-fit-guide #ds-finder-description{font-size:13px;color:#555665;line-height:1.55}
+  .ds-finder-size{display:flex;align-items:center;gap:15px;border-bottom:1px solid var(--fit-line);margin-top:8px;padding-bottom:12px}
+  .ds-finder-size strong{font:600 62px/1 'Space Grotesk','DM Sans',sans-serif;color:var(--fit-accent);letter-spacing:-.05em}
+  .ds-finder-size span{font-size:12px;color:#62636e}
+  .ds-finder-ease{margin:14px 0;padding-bottom:10px;border-bottom:1px solid var(--fit-line)}
+  .ds-finder-ease div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:12px}
+  .ds-finder-ease dt{color:#656671}.ds-finder-ease dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  .ds-finder-advice{margin-top:14px}
+  #ds-fit-guide .ds-finder-advice h4{margin:0 0 3px;font:600 13px/1.4 'DM Sans',Arial,sans-serif;color:var(--fit-ink);letter-spacing:normal;text-transform:none}
+  #ds-fit-guide .ds-finder-advice p{font-size:12px;color:#575866;line-height:1.5}
+  #ds-fit-guide .ds-finder-compare{display:block;border:1px solid #bfc0cc;width:100%;padding:10px 12px;margin-top:18px;font-size:12px;font-weight:600;text-align:center}
+  #ds-fit-guide .ds-finder-compare:hover{background:#eeedf8}
+  #ds-fit-guide .ds-finder-caveat{border-top:1px solid var(--fit-line);padding-top:13px;margin-top:17px;font-size:11px;line-height:1.5;color:#6d647d}
+  @media(max-width:740px){.ds-finder-grid{grid-template-columns:1fr;gap:22px}#ds-fit-guide .ds-fit-mode{margin-bottom:20px}#ds-fit-guide .ds-finder-result{padding:20px}.ds-finder-fields{gap:15px 10px}#ds-fit-guide .ds-finder-field input,#ds-fit-guide .ds-finder-field select{font-size:16px}}
+  @media(max-width:360px){.ds-finder-fields{grid-template-columns:1fr}}
   @media(max-width:740px){#ds-fit-guide{width:100%;max-height:100dvh;height:100dvh;border:0;margin:0;inset:0}.ds-fit-shell{padding:18px 16px 24px}.ds-fit-head{padding-bottom:14px;margin-bottom:15px}.ds-fit-layout{grid-template-columns:1fr;gap:22px}.ds-fit-visual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);grid-template-rows:auto 1fr auto;align-items:center}.ds-fit-visual-top{grid-column:1/-1}.ds-fit-visual-bottom{grid-column:1/-1}.ds-fit-how{border:0;background:transparent;padding:12px 12px 12px 6px;min-height:0;grid-column:2;grid-row:2}.ds-fit-how-top{flex-wrap:wrap;gap:2px}#ds-fit-diagram{height:225px}#ds-fit-guide .ds-fit-table th:first-child{width:32%}#ds-fit-guide .ds-fit-table button{min-height:44px}.ds-fit-table-head{margin-bottom:10px}#ds-fit-guide .ds-fit-note{font-size:11px}}
   @media(min-width:361px) and (max-width:740px) and (min-height:620px){.ds-fit-visual{position:sticky;top:0;z-index:2;box-shadow:0 5px 10px #1517200a}}
   @media(max-width:360px){.ds-fit-shell{padding:14px 9px}.ds-fit-visual{grid-template-columns:1fr}.ds-fit-visual-top,.ds-fit-visual-bottom,.ds-fit-how{grid-column:1;grid-row:auto}.ds-fit-how{padding:10px 14px;border-top:1px solid var(--fit-line)}#ds-fit-diagram{height:205px}#ds-fit-guide .ds-fit-table{font-size:10px}}
@@ -150,6 +231,101 @@ import flatArtwork from './ds001FlatArtwork';
     guide.querySelector('[data-fit-prev]').disabled=selectedMeasure===0; guide.querySelector('[data-fit-next]').disabled=selectedMeasure===measures.length-1;
     if(replay){const mark=q('ds-fit-mark');mark.classList.remove('is-drawing');mark.getBoundingClientRect();mark.classList.add('is-drawing');}
   }
+  // A conservative, provisional fit estimate, not a body-size standard.
+  // Chart values are FINISHED garment circumferences; all internal calculations are cm.
+  const finderForm=q('ds-finder-form'), finderDetails=q('ds-finder-details');
+  let finderUnit='cm', suggestedSize=-1, finderHasResult=false;
+  const finderLabels={waist:'Low waist',hip:'Hip / seat',thigh:'Upper thigh',height:'Height',inseam:'Preferred inseam'};
+  const finderExamples={waist:80,hip:97,thigh:55,height:170,inseam:79};
+  function setMode(mode) {
+    const finder=mode==='finder';
+    q('ds-fit-chart').hidden=finder; q('ds-fit-finder').hidden=!finder;
+    guide.querySelectorAll('[data-fit-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fitMode===mode)));
+    guide.scrollTop=0;
+  }
+  function finderFormat(n) {return Number((finderUnit==='in'?n/2.54:n).toFixed(1))+' '+finderUnit;}
+  function clearFinderResult() {
+    suggestedSize=-1; finderDetails.hidden=true;
+    q('ds-finder-result-title').textContent='Your fit estimate';
+    q('ds-finder-description').textContent='We prioritise room through the hips and thighs, then check the waist and length separately.';
+    finderHasResult=false;
+  }
+  function changeFinderUnit(next) {
+    if(next===finderUnit)return;
+    const factor=next==='in'?1/2.54:2.54;
+    finderForm.querySelectorAll('input[type=number]').forEach(input=>{
+      if(input.value!=='')input.value=String(Number((Number(input.value)*factor).toFixed(2)));
+      const convert=n=>next==='in'?Number((Number(n)/2.54).toFixed(2)):Number(n);
+      input.min=String(convert(input.dataset.min));input.max=String(convert(input.dataset.max));
+      input.placeholder='e.g. '+convert(finderExamples[input.name]);
+    });
+    finderUnit=next;
+    finderForm.querySelectorAll('[data-finder-unit-label]').forEach(el=>el.textContent=next);
+    finderForm.querySelectorAll('[data-finder-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.finderUnit===next)));
+    if(finderHasResult)calculateFit(false);
+  }
+  function recommendFit(body, preference, shape) {
+    const keys=['waist','hip','thigh'];
+    const minimum={waist:1,hip:4,thigh:3};
+    const desired={waist:1,hip:preference==='relaxed'?6:4,thigh:preference==='relaxed'?4:3};
+    if(shape==='thigh')desired.thigh+=1;
+    if(shape==='hip')desired.hip+=1;
+    const candidates=sizes.map((size,i)=>({i,size,waist:measures[0].values[i],hip:measures[2].values[i],thigh:measures[3].values[i],inseam:measures[9].values[i]}));
+    const safe=candidates.filter(c=>keys.every(k=>c[k]-body[k]>=minimum[k]-0.03));
+    const preferred=safe.find(c=>keys.every(k=>c[k]-body[k]>=desired[k]-0.03));
+    return {candidate:preferred||safe[0]||null,preferred:!!preferred,minimum,candidates};
+  }
+  function calculateFit(focus=true) {
+    const data=new FormData(finderForm);
+    const body={};
+    for(const key of Object.keys(finderLabels)){
+      const val=data.get(key);
+      body[key]=val===''||val===null?null:Number(val)*(finderUnit==='in'?2.54:1);
+    }
+    if(['waist','hip','thigh'].some(key=>body[key]===null||!Number.isFinite(body[key])||body[key]<=0))return;
+    const result=recommendFit(body,data.get('preference'),data.get('shape'));
+    const title=q('ds-finder-result-title'),desc=q('ds-finder-description');
+    finderHasResult=true;
+    if(!result.candidate) {
+      suggestedSize=-1;finderDetails.hidden=true;title.textContent='No confident match';
+      const largest=result.candidates[result.candidates.length-1];
+      const limiting=['waist','hip','thigh'].filter(k=>largest[k]-body[k]<result.minimum[k]-0.03).map(k=>finderLabels[k].toLowerCase()).join(', ');
+      desc.textContent='Even XL may not leave enough room at the '+limiting+' in rigid denim. Do not size down for length. Compare a comfortable pair of jeans with the chart before choosing.';
+    }else {
+      const c=result.candidate;suggestedSize=c.i;finderDetails.hidden=false;
+      title.textContent=result.preferred?'Your suggested size':'Closest available size';
+      desc.textContent=result.preferred?'Based on your measurements and fit preference.':'This is the smallest size meeting our provisional minimum room allowances, but it may feel closer than you prefer. Try on before committing.';
+      q('ds-finder-letter').textContent=c.size;
+      q('ds-finder-fit-label').textContent=result.preferred?'Estimated fit':'Check comfort carefully';
+      const ease=q('ds-finder-ease');ease.replaceChildren();
+      for(const k of ['waist','hip','thigh']){
+        const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
+        dt.textContent=finderLabels[k]+' room';dd.textContent='+'+finderFormat(c[k]-body[k]);row.append(dt,dd);ease.append(row);
+      }
+      const extra=c.waist-body.waist;
+      q('ds-finder-waist').textContent=extra>4?'The waistband may be loose by '+finderFormat(extra)+'. Choose this size for hip/thigh comfort, but check for back gaping. Do not rely on the planned adjuster until it has been sample-tested.':data.get('shape')==='waist'?'The chart suggests a relatively close waist match. Check the back contour in person, since circumference cannot predict gaping.':'The waist has about '+finderFormat(extra)+' of room. Check the waistband position and seated comfort.';
+      const length='Estimated garment inseam: '+finderFormat(c.inseam)+'. ';
+      if(body.inseam!==null&&Number.isFinite(body.inseam)){
+        const delta=c.inseam-body.inseam;
+        q('ds-finder-length').textContent=length+(delta>=2?'About '+finderFormat(delta)+' longer than your preferred pair. Check stacking and whether hemming would change the flare.':delta<=-2?'About '+finderFormat(-delta)+' shorter than your preferred pair. Check boot coverage; sizing up solely for length may loosen the upper fit.':'Close to your preferred inseam. Check the break with your usual shoes.');
+      }else{
+        let context='Height alone cannot predict inseam; ';
+        if(body.height!==null&&Number.isFinite(body.height)){
+          if(body.height<165&&c.inseam>=79)context='At '+finderFormat(body.height)+', this length may stack more; ';
+          else if(body.height>175&&c.inseam<=79)context='At '+finderFormat(body.height)+', this length may have less stacking; ';
+          else context='At '+finderFormat(body.height)+', length still depends on leg proportions and shoes; ';
+        }
+        q('ds-finder-length').textContent=length+context+'compare with the inseam of jeans you like. Never size down solely because you are shorter.';
+      }
+    }
+    if(focus)title.focus();
+  }
+  finderForm.addEventListener('submit',e=>{e.preventDefault();calculateFit();});
+  finderForm.addEventListener('input',()=>{if(finderHasResult)clearFinderResult();});
+  finderForm.addEventListener('change',()=>{if(finderHasResult)clearFinderResult();});
+  q('ds-finder-compare').addEventListener('click',()=>{if(suggestedSize<0)return;selectedSize=suggestedSize;selectedMeasure=0;setMode('chart');update();guide.querySelector('[data-fit-size][aria-pressed=true]')?.focus();});
+  guide.querySelectorAll('[data-fit-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.fitMode)));
+  guide.querySelectorAll('[data-finder-unit]').forEach(b=>b.addEventListener('click',()=>changeFinderUnit(b.dataset.finderUnit)));
   guide.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b){if(e.target===guide)guide.close();return;}
     if(b.hasAttribute('data-fit-close')){guide.close();return;}
@@ -165,7 +341,7 @@ import flatArtwork from './ds001FlatArtwork';
   document.querySelectorAll('[data-fit-open]').forEach(button=>button.addEventListener('click',()=>{
     const current=document.querySelector('[data-size].active')?.dataset.size;
     selectedSize=Math.max(0,sizes.indexOf(current||'M'));selectedMeasure=0;
-    guide.showModal(); guide.scrollTop=0; update();
+    guide.showModal(); setMode('chart'); update();
   }));
   let previousOverflow='';
   const observer = new MutationObserver(()=>{if(guide.open){previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';}else{document.body.style.overflow=previousOverflow;}});
