@@ -4,45 +4,45 @@ import flatArtwork from '../components/ds001FlatArtwork';
 ---
 <Base title="Shop — DREAMSTATE">
   <section class="ds-drop-shop" aria-labelledby="ds-drop-title">
-    <header class="ds-drop-bar store-section-heading"><h1 id="ds-drop-title">Drop 001</h1><span>Denim</span></header>
+    <header class="ds-drop-bar store-section-heading"><h1 id="ds-drop-title">Drop 001</h1><span>Denim / First release</span></header>
     <div class="ds-drop-grid store-product-grid">
       <a class="ds-drop-item store-product-card" href="/shop/ds-001">
         <figure class="ds-drop-image">
-          <svg viewBox="160 0 1210 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="DS-001 front and back design illustrations" xmlns="http://www.w3.org/2000/svg">
-            <defs><filter id="ds-shop-key" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2.126 -7.152 -.722 9.3 0"/></filter></defs>
-            <image href={flatArtwork} x="0" y="0" width="1536" height="1024" filter="url(#ds-shop-key)"/>
+          <svg viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="DS-001 front and back design illustrations" xmlns="http://www.w3.org/2000/svg">
+            <image href={flatArtwork} x="0" y="0" width="1536" height="1024"/>
           </svg>
           <figcaption>Design illustration</figcaption>
         </figure>
         <div class="ds-drop-meta">
-          <div><p class="ds-drop-code">DS—001</p><h2>Relaxed Bootcut Jeans</h2><p class="ds-drop-color">Dark indigo</p></div>
+          <div><p class="ds-drop-code">DS—001 / Unisex</p><h2>Relaxed Bootcut Jeans</h2><p class="ds-drop-color">Dark indigo</p><p class="ds-drop-fit">Relaxed bootcut. Signature pleated waist.</p></div>
           <div class="ds-drop-purchase"><p>Coming soon</p><span class="ds-drop-link">View product <span aria-hidden="true">↗</span></span></div>
         </div>
       </a>
     </div>
   </section>
   <style is:global>
-    html body.ds-edition .ds-drop-shop{max-width:1500px;margin:0 auto;padding:0 clamp(18px,4vw,60px) 50px;background:var(--ds-surface)}
-    html body.ds-edition .ds-drop-bar{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:23px 0 18px;margin:0;border-bottom:1px solid var(--ds-rule)}
-    html body.ds-edition .ds-drop-bar h1{margin:0;color:var(--ds-paper);font-size:clamp(19px,2.2vw,28px)!important;text-transform:uppercase;font-weight:600!important;letter-spacing:-.025em!important;line-height:1.1}
-    html body.ds-edition .ds-drop-bar span{font:500 12px/1.2 Helvetica,Arial,sans-serif;color:var(--ds-muted)!important;text-transform:uppercase}
-    html body.ds-edition .ds-drop-grid{display:block!important;margin:22px 0 0;padding:0;max-width:100%;min-height:0}
-    html body.ds-edition .ds-drop-item{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(245px,.55fr);gap:0;color:var(--ds-paper)!important;border:1px solid var(--ds-rule);background:var(--ds-surface)!important;text-decoration:none;width:100%;max-width:none}
+    html body.ds-edition .ds-drop-shop{max-width:none;margin:0 auto;padding:0;background:var(--ds-surface)}
+    html body.ds-edition .ds-drop-bar{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:25px clamp(18px,3.4vw,52px);margin:0;border-bottom:1px solid var(--ds-rule)}
+    html body.ds-edition .ds-drop-bar h1{margin:0;color:var(--ds-paper);font-size:clamp(24px,3vw,43px)!important;text-transform:uppercase;font-weight:800!important;letter-spacing:-.05em!important;line-height:1.05}
+    html body.ds-edition .ds-drop-bar span{font:500 11px/1.2 monospace!important;color:var(--ds-muted)!important;text-transform:uppercase}
+    html body.ds-edition .ds-drop-grid{display:block!important;margin:0;padding:0;max-width:100%;min-height:0}
+    html body.ds-edition .ds-drop-item{display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(245px,1fr);gap:0;color:var(--ds-paper)!important;border:0;border-bottom:1px solid var(--ds-rule);background:var(--ds-surface)!important;text-decoration:none;width:100%;max-width:none}
     html body.ds-edition .ds-drop-item[hidden]{display:none!important}
-    .ds-drop-image{margin:0!important;position:relative;isolation:isolate;background:#4b4952;display:flex;align-items:center;justify-content:center;min-height:0;padding:22px 35px 34px;overflow:hidden}
-    .ds-drop-image svg{display:block;width:100%;height:clamp(340px,62vh,620px);transition:transform .35s ease;transform:scale(.94)}
-    .ds-drop-image figcaption{position:absolute;left:14px;bottom:11px;font-size:10px;line-height:1.2;color:#efedf0}
-    .ds-drop-item:hover .ds-drop-image svg{transform:scale(.98)}
-    .ds-drop-meta{display:flex;flex-direction:column;justify-content:space-between;gap:30px;border-left:1px solid var(--ds-rule);padding:clamp(25px,4vw,55px)}
+    .ds-drop-image{margin:0!important;position:relative;isolation:isolate;background:#fff;display:flex;align-items:center;justify-content:center;min-height:0;padding:10px 0 35px;overflow:hidden}
+    .ds-drop-image svg{display:block;width:100%;height:auto;max-height:clamp(380px,70vh,740px);transition:transform .35s ease;transform:scale(.97)}
+    .ds-drop-image figcaption{position:absolute;left:clamp(14px,2vw,30px);bottom:12px;font:500 10px/1.2 monospace;color:var(--ds-muted);text-transform:uppercase}
+    .ds-drop-item:hover .ds-drop-image svg{transform:scale(1)}
+    .ds-drop-meta{display:flex;flex-direction:column;justify-content:space-between;gap:30px;border-left:1px solid var(--ds-rule);padding:clamp(25px,4vw,60px)}
     .ds-drop-meta p{margin:0}
-    .ds-drop-code{font:500 12px/1.5 monospace;color:var(--ds-highlight);margin-bottom:16px!important}
-    html body.ds-edition .ds-drop-meta h2{font-size:clamp(26px,3.4vw,46px)!important;line-height:1.05!important;letter-spacing:-.035em!important;max-width:10ch;margin:0 0 12px;color:var(--ds-paper);text-transform:uppercase}
+    .ds-drop-code{font:500 11px/1.5 monospace;color:var(--ds-muted);border-bottom:1px solid #191816;padding-bottom:12px;margin-bottom:20px!important;text-transform:uppercase}
+    html body.ds-edition .ds-drop-meta h2{font-size:clamp(29px,3.2vw,46px)!important;font-weight:800!important;line-height:1.03!important;letter-spacing:-.05em!important;max-width:15ch;margin:0 0 13px;color:var(--ds-paper);text-transform:uppercase}
     .ds-drop-color{font-size:14px;color:var(--ds-muted)}
-    .ds-drop-purchase p{font-size:12px;color:var(--ds-muted);margin-bottom:14px}
-    .ds-drop-link{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #bcb9c6;padding:12px 0;font-size:14px;font-weight:600;transition:color .2s}
-    .ds-drop-item:hover .ds-drop-link{color:var(--ds-highlight)}
-    .ds-drop-item:focus-visible{outline:2px solid var(--ds-highlight);outline-offset:3px}
-    @media(max-width:780px){html body.ds-edition .ds-drop-shop{padding:0 13px 30px}html body.ds-edition .ds-drop-item{grid-template-columns:1fr}.ds-drop-image{padding:17px 10px 27px}.ds-drop-image svg{height:clamp(285px,55vh,480px)}.ds-drop-meta{border-left:0;border-top:1px solid var(--ds-rule);padding:23px 18px;gap:20px}.ds-drop-meta h2{max-width:none!important}.ds-drop-code{margin-bottom:6px!important}.ds-drop-purchase{display:flex;gap:18px;align-items:center;justify-content:space-between}.ds-drop-purchase p{margin:0}.ds-drop-link{min-width:135px}.ds-drop-bar{padding-top:20px!important}}
+    .ds-drop-fit{font-size:13px;line-height:1.55;color:var(--ds-muted);margin-top:24px!important}
+    .ds-drop-purchase p{font:500 11px/1.4 monospace;color:var(--ds-muted);margin-bottom:12px;text-transform:uppercase}
+    .ds-drop-link{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#191816;color:#fff;padding:15px 17px;font-size:12px;font-weight:600;text-transform:uppercase}
+    .ds-drop-item:hover .ds-drop-link{background:#34312f}
+    .ds-drop-item:focus-visible{outline:2px solid var(--ds-highlight);outline-offset:-3px}
+    @media(max-width:780px){html body.ds-edition .ds-drop-item{grid-template-columns:1fr}.ds-drop-image{padding:5px 0 29px}.ds-drop-image svg{height:auto;max-height:56vh}.ds-drop-meta{border-left:0;border-top:1px solid var(--ds-rule);padding:23px 20px;gap:22px}.ds-drop-meta h2{max-width:none!important}.ds-drop-code{margin-bottom:12px!important}.ds-drop-fit{margin-top:13px!important}.ds-drop-bar{padding:20px 17px!important}}
     @media(prefers-reduced-motion:reduce){.ds-drop-image svg{transition:none}}
   </style>
 </Base>
