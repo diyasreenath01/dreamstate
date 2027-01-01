@@ -272,8 +272,10 @@ import flatArtwork from './ds001FlatArtwork';
     if(shape==='hip')desired.hip+=1;
     const candidates=sizes.map((size,i)=>({i,size,waist:measures[0].values[i],hip:measures[2].values[i],thigh:measures[3].values[i],inseam:measures[9].values[i]}));
     const safe=candidates.filter(c=>keys.every(k=>c[k]-body[k]>=minimum[k]-0.03));
-    const preferred=safe.find(c=>keys.every(k=>c[k]-body[k]>=desired[k]-0.03));
-    return {candidate:preferred||safe[0]||null,preferred:!!preferred,minimum,candidates};
+    // A larger size is not a good all-around match if the waist becomes excessively loose.
+    const balanced=safe.filter(c=>c.waist-body.waist<=6.03);
+    const preferred=balanced.find(c=>keys.every(k=>c[k]-body[k]>=desired[k]-0.03));
+    return {candidate:preferred||balanced[0]||safe[0]||null,preferred:!!preferred,balanced:balanced.length>0,minimum,candidates};
   }
   function calculateFit(focus=true) {
     const data=new FormData(finderForm);
@@ -293,17 +295,17 @@ import flatArtwork from './ds001FlatArtwork';
       desc.textContent='Even XL may not leave enough room at the '+limiting+' in rigid denim. Do not size down for length. Compare a comfortable pair of jeans with the chart before choosing.';
     }else {
       const c=result.candidate;suggestedSize=c.i;finderDetails.hidden=false;
-      title.textContent=result.preferred?'Your suggested size':'Closest available size';
-      desc.textContent=result.preferred?'Based on your measurements and fit preference.':'This is the smallest size meeting our provisional minimum room allowances, but it may feel closer than you prefer. Try on before committing.';
+      title.textContent=!result.balanced?'No confident all-around fit':result.preferred?'Your suggested size':'Closest available size';
+      desc.textContent=!result.balanced?'This size may provide the necessary thigh and seat room, but the waist is too loose for a confident recommendation. Try on before choosing.':result.preferred?'Based on your measurements and fit preference.':'This is the smallest size meeting our provisional minimum room allowances, but it may feel closer than you prefer. Try on before committing.';
       q('ds-finder-letter').textContent=c.size;
-      q('ds-finder-fit-label').textContent=result.preferred?'Estimated fit':'Check comfort carefully';
+      q('ds-finder-fit-label').textContent=!result.balanced?'Closest for upper-leg room':result.preferred?'Estimated fit':'Check comfort carefully';
       const ease=q('ds-finder-ease');ease.replaceChildren();
       for(const k of ['waist','hip','thigh']){
         const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
         dt.textContent=finderLabels[k]+' room';dd.textContent='+'+finderFormat(c[k]-body[k]);row.append(dt,dd);ease.append(row);
       }
       const extra=c.waist-body.waist;
-      q('ds-finder-waist').textContent=extra>4?'The waistband may be loose by '+finderFormat(extra)+'. Choose this size for hip/thigh comfort, but check for back gaping. Do not rely on the planned adjuster until it has been sample-tested.':data.get('shape')==='waist'?'The chart suggests a relatively close waist match. Check the back contour in person, since circumference cannot predict gaping.':'The waist has about '+finderFormat(extra)+' of room. Check the waistband position and seated comfort.';
+      q('ds-finder-waist').textContent=extra>4?'The waistband may be loose by '+finderFormat(extra)+'. Check for back gaping before choosing. Do not rely on the planned adjuster until it has been sample-tested.':data.get('shape')==='waist'?'The chart suggests a relatively close waist match. Check the back contour in person, since circumference cannot predict gaping.':'The waist has about '+finderFormat(extra)+' of room. Check the waistband position and seated comfort.';
       const length='Estimated garment inseam: '+finderFormat(c.inseam)+'. ';
       if(body.inseam!==null&&Number.isFinite(body.inseam)){
         const delta=c.inseam-body.inseam;
