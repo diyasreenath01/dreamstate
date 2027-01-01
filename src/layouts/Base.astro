@@ -36,28 +36,34 @@ const { title = 'DREAMSTATE', description = 'DREAMSTATE independent clothing. Ex
 #ds-sound-toggle:hover{background:#050505}
 @media(max-width:650px){#ds-sound-toggle{right:12px;bottom:12px;padding:11px;font-size:9px}}
 </style><style is:global>
-/* The collection uses DREAMSTATE's dark landing-page palette; the landing itself is untouched. */
-html body.storefront.ds-edition{--ds-surface:#16161b;--ds-panel:#202026;--ds-paper:#efedf0;--ds-muted:#a7a6ad;--ds-rule:#39383f;--ds-highlight:#b4a7f3;background:var(--ds-surface)!important;color:var(--ds-paper)!important}
-html body.ds-edition>main{background:var(--ds-surface);min-height:68vh}
-html body.ds-edition .promo-ribbon{background:#0c0c0f!important;color:#d9d6de!important;letter-spacing:.07em!important;font-weight:500!important;padding:8px 12px!important}
-html body.ds-edition .store-header{background:#101014!important;border-bottom:1px solid #39383f!important;height:68px!important}
-html body.ds-edition .store-header-left nav a,html body.ds-edition .store-actions button,html body.ds-edition .store-actions select{letter-spacing:.035em!important;font-size:12px!important}
-html body.ds-edition .store-header-left nav.open{background:#101014!important}
-html body.ds-edition .store-search{border-bottom-color:#56545c}
-html body.ds-edition .store-header a:hover,html body.ds-edition .store-header button:hover{color:var(--ds-highlight)!important}
-html body.ds-edition .store-footer{background:#101014!important;border-top:1px solid var(--ds-rule);padding-top:42px!important;padding-bottom:22px!important}
+/* Collection: print-inspired neutral palette. The landing page is untouched. */
+html body.storefront.ds-edition{--ds-surface:#f8f7f4;--ds-panel:#fff;--ds-paper:#191816;--ds-muted:#64605b;--ds-rule:#d0cdc6;--ds-highlight:#5a407d;background:var(--ds-surface)!important;color:var(--ds-paper)!important}
+html body.ds-edition>main{background:var(--ds-surface);min-height:65vh;color:var(--ds-paper)}
+html body.ds-edition .promo-ribbon{background:#000!important;color:#e4e3e0!important;border-bottom:1px solid #292929;letter-spacing:.075em!important;font:500 10px/1.2 monospace!important;padding:9px 12px!important}
+html body.ds-edition .store-header{background:#000!important;border-bottom:1px solid #252525!important;height:84px!important;padding:0 2.5%}
+html body.ds-edition .store-header .store-logo{width:clamp(162px,21vw,280px)!important;height:79px!important;background:transparent!important;overflow:hidden!important}
+html body.ds-edition .store-header .store-logo img{object-fit:cover!important;transform:scale(1.09)!important}
+html body.ds-edition .store-header-left nav a,html body.ds-edition .store-actions button,html body.ds-edition .store-actions select{letter-spacing:.035em!important;font-size:12px!important;font-weight:600!important}
+html body.ds-edition .store-header-left nav.open{background:#000!important}
+html body.ds-edition .store-search{border-bottom-color:#565656}
+html body.ds-edition .store-header a:hover,html body.ds-edition .store-header button:hover{color:#ded3f5!important}
+html body.ds-edition .store-footer{background:#080808!important;border-top:1px solid #222;padding-top:42px!important;padding-bottom:22px!important;color:#f0eee9!important}
 html body.ds-edition .store-footer-grid{gap:26px}
 html body.ds-edition .store-footer-bottom{margin-top:38px}
 html body.ds-edition .store-footer h2{font-size:24px!important}
-html body.ds-edition .store-footer a,html body.ds-edition .store-footer p,html body.ds-edition .store-footer small{color:var(--ds-muted)}
+html body.ds-edition .store-footer a,html body.ds-edition .store-footer p,html body.ds-edition .store-footer small{color:#b8b6b1}
 html body.ds-edition .page-intro{padding:55px 5% 16px}
-html body.ds-edition .page-title{font-size:clamp(32px,5vw,64px)!important;line-height:1!important;letter-spacing:-.04em!important}
+html body.ds-edition .page-intro p,html body.ds-edition .editorial-copy{color:var(--ds-muted)}
+html body.ds-edition .page-intro .eyebrow,html body.ds-edition .editorial-copy strong{color:var(--ds-highlight)}
+html body.ds-edition .page-title{font-size:clamp(32px,5vw,64px)!important;line-height:1!important;letter-spacing:-.04em!important;color:var(--ds-paper)!important}
 html body.ds-edition .editorial-copy{font-size:clamp(16px,2vw,24px);padding:10px 5% 80px}
+html body.ds-edition .editorial-copy .btn{background:#191816!important;color:#fff!important;border-color:#191816!important}
 html body.ds-edition .store-info-dialog,html body.ds-edition #bag-dialog{background:var(--ds-panel)!important;color:var(--ds-paper)!important;border:1px solid var(--ds-rule)}
-html body.ds-edition .store-info-dialog .bag-head{border-bottom-color:var(--ds-rule)}
-html body.ds-edition #product-info-content{padding-top:22px;color:#d3d1d8;line-height:1.65}
-html body.ds-edition .store-search-result{color:#b7b6be}
-@media(max-width:650px){html body.ds-edition .store-header{height:61px!important}html body.ds-edition .store-header-left nav.open{top:61px}html body.ds-edition .store-footer{padding:37px 5% 20px!important}}
+html body.ds-edition .store-info-dialog .bag-head,html body.ds-edition .bag-item,html body.ds-edition #bag-dialog .bag-head{border-bottom-color:var(--ds-rule)}
+html body.ds-edition #product-info-content{padding-top:22px;color:var(--ds-muted);line-height:1.65}
+html body.ds-edition #bag-dialog .bag-bottom p,html body.ds-edition #bag-dialog .bag-item button{color:var(--ds-muted)}
+html body.ds-edition .store-search-result{color:#bdbab6}
+@media(max-width:650px){html body.ds-edition .store-header{height:64px!important;padding:0 4%}html body.ds-edition .store-header .store-logo{width:clamp(124px,37vw,175px)!important;height:61px!important}html body.ds-edition .store-header-left nav.open{top:64px}html body.ds-edition .store-footer{padding:37px 5% 20px!important}html body.ds-edition .store-actions button,html body.ds-edition .store-actions select{font-size:10px!important}}
 </style><script is:inline>
 /* Remove the opaque black background from DREAMSTATE (7) using the source pixels.
    Applies to the intro, page transition and homepage, with a transparent PNG output. */
