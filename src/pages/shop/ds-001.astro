@@ -7,11 +7,10 @@ import flatArtwork from '../../components/ds001FlatArtwork';
   <section class="ds-product-page" aria-labelledby="ds-product-title">
     <div class="ds-product-info">
       <a class="ds-product-back" href="/shop">← Back to shop</a>
-      <p class="ds-product-collection">DREAMSTATE / DROP 001</p>
-      <h1 id="ds-product-title">DS—001 Relaxed Bootcut Jeans</h1>
+      <p class="ds-product-collection">DROP 001 / DS—001</p>
+      <h1 id="ds-product-title">Relaxed Bootcut Jeans</h1>
       <p class="ds-product-color">Dark indigo / Unisex</p>
       <p class="ds-product-price">Price to be announced</p>
-      <p class="ds-product-offer">15% off first order for eligible registered customers when checkout launches.</p>
 
       <div class="ds-product-options">
         <div class="ds-product-size-heading">
@@ -46,7 +45,7 @@ import flatArtwork from '../../components/ds001FlatArtwork';
     <figure class="ds-product-gallery" aria-label="DS-001 garment design views">
       <div class="ds-product-gallery-header">
         <span class="ds-product-view-label" id="ds-product-view-label">Front view</span>
-        <span class="ds-product-image-type">Design preview</span>
+        <span class="ds-product-image-type">DS—001</span>
       </div>
       <div class="ds-product-visual">
         <svg id="ds-product-art" viewBox="0 0 640 1024" role="img" aria-labelledby="ds-product-art-title" xmlns="http://www.w3.org/2000/svg">
@@ -54,9 +53,10 @@ import flatArtwork from '../../components/ds001FlatArtwork';
           <defs>
             <image id="ds-product-artwork" href={flatArtwork} width="1536" height="1024"/>
             <clipPath id="ds-product-art-crop"><rect width="640" height="1024"/></clipPath>
+            <filter id="ds-product-key" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2.126 -7.152 -.722 0 10"/></filter>
           </defs>
-          <rect width="640" height="1024" fill="#fff"/>
-          <g clip-path="url(#ds-product-art-crop)"><use id="ds-product-artwork-view" href="#ds-product-artwork" x="-108" y="0"/></g>
+          
+          <g clip-path="url(#ds-product-art-crop)"><use id="ds-product-artwork-view" href="#ds-product-artwork" x="-108" y="0" filter="url(#ds-product-key)"/></g>
         </svg>
       </div>
       <div class="ds-product-gallery-footer">
@@ -64,7 +64,7 @@ import flatArtwork from '../../components/ds001FlatArtwork';
           <button type="button" class="ds-product-view" data-product-view="front" aria-pressed="true">Front</button>
           <button type="button" class="ds-product-view" data-product-view="back" aria-pressed="false">Back</button>
         </div>
-        <figcaption>Concept artwork. Final product photography pending.</figcaption>
+        <figcaption>Design illustration. Final photography pending.</figcaption>
       </div>
     </figure>
   </section>
@@ -72,73 +72,49 @@ import flatArtwork from '../../components/ds001FlatArtwork';
   <dialog id="product-info-dialog" class="store-info-dialog"><div class="bag-head"><strong id="product-info-title">PRODUCT INFORMATION</strong><button id="product-info-close" aria-label="Close information">✕</button></div><div id="product-info-content"></div></dialog>
 
   <style is:global>
-    /* Deliberately scoped to DS-001: the old gallery flex rules no longer apply. */
-    .ds-product-page{--ds-p-ink:#101012;--ds-p-muted:#66666d;--ds-p-line:#dedee3;--ds-p-accent:#5248c4;display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);background:#fff;color:var(--ds-p-ink);width:100%;max-width:none;margin:0 auto;align-items:start;min-height:0}
+    html body.ds-edition .ds-product-page{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);grid-template-areas:"gallery info";width:100%;max-width:1500px;margin:0 auto;padding:20px clamp(18px,4vw,60px) 52px;gap:clamp(28px,4.7vw,76px);color:var(--ds-paper);background:var(--ds-surface);align-items:start}
     .ds-product-page,.ds-product-page *{box-sizing:border-box}
-    .ds-product-page button,.ds-product-page input{font:inherit;letter-spacing:inherit;cursor:pointer}
-    .ds-product-page button:focus-visible,.ds-product-page a:focus-visible,.ds-product-page input:focus-visible{outline:2px solid var(--ds-p-accent);outline-offset:4px}
-    .ds-product-page .ds-product-info{padding:clamp(26px,4.5vw,72px) clamp(28px,4.1vw,66px) clamp(30px,4vw,64px);min-width:0;background:#fff;color:var(--ds-p-ink);align-self:start}
     .ds-product-page p,.ds-product-page h1,.ds-product-page figure{margin:0}
-    .ds-product-page .ds-product-back{display:inline-flex;align-items:center;margin-bottom:28px;font-size:11px;text-decoration:none;font-weight:500;color:var(--ds-p-muted)}
-    .ds-product-page .ds-product-back:hover{color:var(--ds-p-ink);text-decoration:underline;text-underline-offset:4px}
-    .ds-product-page .ds-product-collection{font-size:10px;line-height:1.5;font-weight:600;letter-spacing:.15em;color:var(--ds-p-accent);margin-bottom:12px}
-    .ds-product-page h1{font-size:clamp(30px,3.5vw,52px)!important;font-weight:650!important;line-height:1.04!important;letter-spacing:-.055em!important;text-transform:uppercase;color:var(--ds-p-ink)!important;max-width:19ch;overflow-wrap:normal}
-    .ds-product-page .ds-product-color{font-size:12px;line-height:1.5;margin-top:13px;color:var(--ds-p-muted)}
-    .ds-product-page .ds-product-price{font-size:18px;font-weight:600;line-height:1.4;margin-top:23px;color:var(--ds-p-ink)}
-    .ds-product-page .ds-product-offer{font-size:12px;line-height:1.6;margin-top:10px;color:var(--ds-p-muted);max-width:54ch}
-    .ds-product-page .ds-product-options{border-top:1px solid var(--ds-p-line);margin-top:25px;padding-top:24px}
-    .ds-product-page .ds-product-size-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-    .ds-product-page .ds-product-guide{border:0;padding:5px 0;background:none!important;color:var(--ds-p-ink)!important;font-size:12px;font-weight:500;line-height:1.2;text-decoration:underline;text-underline-offset:4px;letter-spacing:0;text-transform:none;white-space:nowrap}
-    .ds-product-page .ds-product-guide:hover{color:var(--ds-p-accent)!important}
-    .ds-product-page .ds-product-sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:390px}
-    .ds-product-page .ds-product-sizes button{display:grid;place-items:center;min-width:0;height:47px;padding:0 6px;font-size:13px;font-weight:600;border:1px solid #b9b9c0;border-radius:0;background:#fff!important;color:#151518!important;transition:background .15s,border-color .15s,color .15s}
-    .ds-product-page .ds-product-sizes button:hover{border-color:#101012;background:#f2f1f8!important}
-    .ds-product-page .ds-product-sizes button.active,.ds-product-page .ds-product-sizes button[aria-pressed=true]{background:#101012!important;border-color:#101012;color:#fff!important}
-    .ds-product-page .ds-product-purchase{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:end;margin-top:23px}
-    .ds-product-page .ds-product-quantity{min-width:0}
-    .ds-product-page .ds-product-quantity label{display:block;text-transform:uppercase;font-size:10px;letter-spacing:.07em;font-weight:600;margin-bottom:9px;color:var(--ds-p-ink)}
-    .ds-product-page .ds-product-quantity input{width:100%;min-width:0;height:49px;padding:8px 10px;border:1px solid #b9b9c0;border-radius:0;background:#fff!important;color:#151518!important;cursor:text;font-size:14px}
-    .ds-product-page .ds-product-add{display:flex;align-items:center;justify-content:space-between;gap:12px;height:49px;padding:0 15px;color:#fff!important;background:#101012!important;border:1px solid #101012;border-radius:0;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.035em;text-align:left}
-    .ds-product-page .ds-product-add:hover{background:#29263c!important;border-color:#29263c}
-    .ds-product-page .ds-product-add span{font-size:16px;flex:none}
-    .ds-product-page .ds-product-preview{font-size:11px;line-height:1.5;color:var(--ds-p-muted);margin-top:11px}
-    .ds-product-page .ds-product-details{margin-top:28px;border-top:1px solid var(--ds-p-line)}
-    .ds-product-page .ds-product-details button{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff!important;color:#151518!important;border:0;border-bottom:1px solid var(--ds-p-line);padding:14px 0;font-size:12px;text-transform:uppercase;letter-spacing:.035em;font-weight:600;text-align:left}
-    .ds-product-page .ds-product-details button span{font-size:17px;font-weight:400;color:var(--ds-p-muted)}
-    .ds-product-page .ds-product-details button:hover{color:var(--ds-p-accent)!important}
-    .ds-product-page .ds-product-gallery{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;min-height:0;align-self:stretch;background:#fff;border-left:1px solid #ececef;padding:clamp(20px,3vw,40px) clamp(20px,3vw,44px)}
-    .ds-product-page .ds-product-gallery-header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ds-p-ink);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;border-bottom:1px solid #e8e8eb;padding:0 0 13px}
-    .ds-product-page .ds-product-image-type{font-size:10px;font-weight:500;letter-spacing:.06em;color:var(--ds-p-muted)}
-    .ds-product-page .ds-product-visual{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;padding:14px 8px 8px;background:#fff;overflow:hidden;flex:1}
-    .ds-product-page #ds-product-art{display:block;width:100%;height:clamp(340px,62vh,620px);max-width:100%;overflow:hidden;background:#fff;flex:none}
-    .ds-product-page .ds-product-gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #e8e8eb}
-    .ds-product-page .ds-product-view-switch{display:flex;gap:0;border:1px solid #cfcfd5;flex:none}
-    .ds-product-page .ds-product-view{min-width:82px;min-height:39px;padding:9px 16px;background:#fff!important;color:#151518!important;border:0;border-radius:0;font-size:12px;font-weight:600;letter-spacing:.03em}
-    .ds-product-page .ds-product-view+.ds-product-view{border-left:1px solid #cfcfd5}
-    .ds-product-page .ds-product-view[aria-pressed=true]{background:#101012!important;color:#fff!important}
-    .ds-product-page .ds-product-view:hover:not([aria-pressed=true]){background:#f3f1fa!important}
-    .ds-product-page .ds-product-gallery figcaption{font-size:10px;line-height:1.5;color:var(--ds-p-muted);max-width:34ch}
-    @media(max-width:800px){
-      .ds-product-page{display:flex;flex-direction:column}
-      .ds-product-page .ds-product-gallery{order:0;width:100%;padding:17px 18px 16px;border-left:0;border-bottom:1px solid #e1e1e5;min-height:0}
-      .ds-product-page .ds-product-info{order:1;width:100%;padding:26px 20px 40px}
-      .ds-product-page .ds-product-back{margin-bottom:20px}
-      .ds-product-page h1{font-size:clamp(29px,7vw,43px)!important;max-width:22ch}
-      .ds-product-page .ds-product-visual{padding:10px 4px}
-      .ds-product-page #ds-product-art{height:clamp(280px,52svh,460px)}
-      .ds-product-page .ds-product-gallery-footer{align-items:center;padding-top:10px}
-      .ds-product-page .ds-product-view-switch{flex:none}
-      .ds-product-page .ds-product-gallery figcaption{font-size:10px;flex:1;min-width:130px}
-      .ds-product-page .ds-product-sizes{max-width:none}
-      .ds-product-page .ds-product-purchase{grid-template-columns:80px minmax(0,1fr)}
-    }
-    @media(max-width:360px){
-      .ds-product-page .ds-product-info{padding:23px 14px 32px}
-      .ds-product-page .ds-product-gallery{padding:12px}
-      .ds-product-page .ds-product-gallery-footer{display:grid;grid-template-columns:1fr}
-      .ds-product-page .ds-product-view-switch{width:max-content}
-      .ds-product-page .ds-product-sizes{gap:5px}
-    }
+    .ds-product-page button,.ds-product-page input{font:inherit;cursor:pointer}
+    .ds-product-page button:focus-visible,.ds-product-page a:focus-visible,.ds-product-page input:focus-visible{outline:2px solid var(--ds-highlight);outline-offset:3px}
+    .ds-product-page .ds-product-info{grid-area:info;min-width:0;padding:12px 0 20px;color:var(--ds-paper)}
+    .ds-product-page .ds-product-back{display:inline-block;color:var(--ds-muted);font-size:12px;text-decoration:none;margin-bottom:33px}
+    .ds-product-page .ds-product-back:hover,.ds-product-page .ds-product-guide:hover{color:var(--ds-highlight)!important}
+    .ds-product-page .ds-product-collection{color:var(--ds-highlight);font:500 11px/1.3 monospace;letter-spacing:.04em;margin-bottom:10px}
+    html body.ds-edition .ds-product-page h1{font-size:clamp(24px,2.7vw,39px)!important;font-weight:600!important;line-height:1.08!important;letter-spacing:-.025em!important;text-transform:uppercase;color:var(--ds-paper)!important;max-width:18ch}
+    .ds-product-page .ds-product-color{color:var(--ds-muted);font-size:13px;margin-top:10px}
+    .ds-product-page .ds-product-price{font-weight:500;font-size:15px;line-height:1.4;margin-top:18px;color:var(--ds-paper)}
+    .ds-product-page .ds-product-options{border-top:1px solid var(--ds-rule);margin-top:23px;padding-top:20px}
+    .ds-product-page .ds-product-size-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:12px;font-weight:500;text-transform:uppercase}
+    .ds-product-page .ds-product-guide{background:none!important;color:var(--ds-paper)!important;border:0;border-radius:0;padding:5px 0;font-size:12px;line-height:1.2;text-decoration:underline;text-underline-offset:4px;text-transform:none;white-space:nowrap}
+    .ds-product-page .ds-product-sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+    .ds-product-page .ds-product-sizes button{display:grid;place-items:center;min-width:0;height:44px;border:1px solid #54525d;border-radius:0; background:transparent!important;color:var(--ds-paper)!important;padding:0;font-size:13px}
+    .ds-product-page .ds-product-sizes button:hover{border-color:#c8c4d2}
+    .ds-product-page .ds-product-sizes button.active,.ds-product-page .ds-product-sizes button[aria-pressed=true]{background:#e8e5ed!important;border-color:#e8e5ed;color:#17161c!important}
+    .ds-product-page .ds-product-purchase{display:grid;grid-template-columns:74px minmax(0,1fr);gap:9px;margin-top:18px;align-items:end}
+    .ds-product-page .ds-product-quantity label{display:block;font-size:11px;color:var(--ds-muted);margin-bottom:6px}
+    .ds-product-page .ds-product-quantity input{width:100%;min-width:0;height:46px;padding:8px;border:1px solid #54525d;border-radius:0;background:transparent!important;color:var(--ds-paper)!important;cursor:text;font-size:14px}
+    .ds-product-page .ds-product-add{display:flex;align-items:center;justify-content:space-between;gap:7px;height:46px;padding:0 14px;border:1px solid #e8e5ed;border-radius:0;background:#e8e5ed!important;color:#151419!important;text-transform:uppercase;font-size:12px;font-weight:600;text-align:left}
+    .ds-product-page .ds-product-add:hover{background:var(--ds-highlight)!important;border-color:var(--ds-highlight)}
+    .ds-product-page .ds-product-add span{font-size:16px}
+    .ds-product-page .ds-product-preview{font-size:11px;margin-top:8px;color:var(--ds-muted);line-height:1.4}
+    .ds-product-page .ds-product-details{border-top:1px solid var(--ds-rule);margin-top:29px}
+    .ds-product-page .ds-product-details button{display:flex;justify-content:space-between;align-items:center;width:100%;background:transparent!important;color:var(--ds-paper)!important;border:0;border-bottom:1px solid var(--ds-rule);padding:13px 0;font-size:13px;font-weight:500;text-align:left}
+    .ds-product-page .ds-product-details button span{font-size:18px;font-weight:400;color:var(--ds-muted)}
+    .ds-product-page .ds-product-details button:hover{color:var(--ds-highlight)!important}
+    .ds-product-page .ds-product-gallery{grid-area:gallery;display:flex;flex-direction:column;min-width:0;border:1px solid var(--ds-rule);background:#3f3e47;align-self:start}
+    .ds-product-page .ds-product-gallery-header{display:flex;justify-content:space-between;align-items:center;padding:13px 17px;color:#f3f0f5;font:500 11px/1.3 monospace;text-transform:uppercase}
+    .ds-product-page .ds-product-image-type{color:#d1ced8}
+    .ds-product-page .ds-product-visual{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;padding:5px 16px 10px}
+    .ds-product-page #ds-product-art{display:block;width:100%;height:clamp(340px,64vh,670px);max-width:100%;overflow:hidden;background:transparent;flex:none}
+    .ds-product-page .ds-product-gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #5c5964;padding:8px 15px;background:#292830;flex-wrap:wrap}
+    .ds-product-page .ds-product-view-switch{display:flex;gap:12px}
+    .ds-product-page .ds-product-view{min-width:56px;min-height:38px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none!important;color:#a7a4af!important;padding:6px 3px;font-size:12px;text-align:left}
+    .ds-product-page .ds-product-view[aria-pressed=true]{color:#fff!important;border-bottom-color:var(--ds-highlight)}
+    .ds-product-page .ds-product-view:hover{color:#fff!important}
+    .ds-product-page .ds-product-gallery figcaption{color:#c3c0ca;font-size:10px;line-height:1.4}
+    @media(min-width:1050px){.ds-product-page .ds-product-info{position:sticky;top:15px}}
+    @media(max-width:800px){html body.ds-edition .ds-product-page{display:grid;grid-template-columns:1fr;grid-template-areas:"gallery" "info";gap:24px;padding:12px 13px 35px}.ds-product-page .ds-product-info{padding:0 5px}.ds-product-page .ds-product-back{margin-bottom:18px}.ds-product-page .ds-product-visual{padding:3px 8px 9px}.ds-product-page #ds-product-art{height:clamp(300px,53svh,510px)}.ds-product-page .ds-product-gallery-header{padding:10px 12px}.ds-product-page .ds-product-gallery-footer{padding:4px 10px}.ds-product-page .ds-product-gallery figcaption{max-width:43%;text-align:right}.ds-product-page .ds-product-options{margin-top:20px}.ds-product-page .ds-product-details{margin-top:23px}}
   </style>
   <script is:inline>
     (() => {
